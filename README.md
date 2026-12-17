@@ -46,7 +46,10 @@ tree includes the Three.js modules, mods, texture packs, and atlases. The
 desktop `win.py` launcher referenced by the client was not included.
 
 When editing `app.js` or `index.html`, regenerate the matching `www/*.gz`
-bundle so the Pico-served client stays in sync with the editable source.
+bundle so the Pico-served client stays in sync with the editable source. Also
+bump the shared `?v=` script cache key in `index.html` and the matching update
+ID comment in `app.js`; otherwise browsers may keep using an older script for
+up to an hour.
 
 The `gateway.js` bridge requires Node.js and the `ws` dependency in
 `package.json`.

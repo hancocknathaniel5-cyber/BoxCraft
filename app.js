@@ -1,6 +1,6 @@
 "use strict";
 
-// UPDATE ID: 10.1.7-sunlit-storybook. Keep aligned with index.html cache keys.
+// UPDATE ID: 10.1.7-browser-navigation-fix-1. Keep aligned with index.html cache keys.
 
 // WebGPU needs a secure context. HTTPS qualifies, and so do http://localhost and
 // http://127.0.0.1 (browsers treat loopback as secure), which is how win.py runs on a PC.
