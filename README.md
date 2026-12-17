@@ -15,10 +15,11 @@ menu theme in Settings and choose another texture style from the start screen.
 - `gateway.js` and `protocol-bridge.js` are Java-protocol bridge entry points.
 - `mod-worker.js` and `shader-mod-runtime.js` support mod runtimes.
 
-The browser client expects sibling `three/`, `mods/`, and `resource-packs/`
-assets. Those directories, along with the desktop `win.py` launcher referenced
-by the client, were not included in the initial source attachments. Add them
-before treating this repository as a complete runnable distribution.
+The Pico server serves the browser client from `www/`. It expects the bundled
+assets there as gzip-compressed files (for example, `www/app.js.gz`); the
+uncompressed root copies are the editable sources. The `www/` tree includes the
+Three.js modules, mods, texture packs, atlases, and Java resource pack. The
+desktop `win.py` launcher referenced by the client was not included.
 
 The `gateway.js` bridge requires Node.js and the `ws` dependency in
 `package.json`.
