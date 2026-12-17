@@ -1,6 +1,6 @@
 "use strict";
 
-// UPDATE ID: 10.1.6-world-library. Keep aligned with index.html cache keys.
+// UPDATE ID: 10.1.7-sunlit-storybook. Keep aligned with index.html cache keys.
 
 // WebGPU needs a secure context. HTTPS qualifies, and so do http://localhost and
 // http://127.0.0.1 (browsers treat loopback as secure), which is how win.py runs on a PC.
@@ -306,7 +306,8 @@ if (initialThirdPartyAddress && !initialThirdPartyAddress.value) {
   initialThirdPartyAddress.value = (location.hostname || "192.168.4.1") + ":25565";
 }
 
-const CONTENT_LOADOUT_KEY = "picocraft_content_loadout_v1";
+const CONTENT_LOADOUT_KEY = "picocraft_content_loadout_v2";
+const LEGACY_CONTENT_LOADOUT_KEY = "picocraft_content_loadout_v1";
 const MOD_ENTRYPOINTS = {
   "wild-garden": "./mods/wild-garden.js",
   "forest-life": "./mods/forest-life.js",
@@ -319,7 +320,7 @@ function readContentLoadout() {
     $("homeModForestLife")?.checked ? "forest-life" : null,
     $("homeModStoneworks")?.checked ? "stoneworks" : null
   ].filter(Boolean);
-  let pack = $("homeTexturePack")?.value || "classic";
+  let pack = $("homeTexturePack")?.value || "sunlit";
   if (pack === "custom" && !customContentPackFiles) pack = "classic";
   return { enabledMods, pack };
 }
@@ -331,7 +332,15 @@ function saveContentLoadout() {
 }
 function initContentLoadout() {
   let saved={};
-  try { saved=JSON.parse(localStorage.getItem(CONTENT_LOADOUT_KEY)||"{}"); } catch (_) {}
+  try {
+    const current = localStorage.getItem(CONTENT_LOADOUT_KEY);
+    if (current) {
+      saved = JSON.parse(current);
+    } else {
+      saved = JSON.parse(localStorage.getItem(LEGACY_CONTENT_LOADOUT_KEY) || "{}");
+      if (!["lush","sunlit","deepstone"].includes(saved.pack)) saved.pack = "sunlit";
+    }
+  } catch (_) {}
   const enabled=Array.isArray(saved.enabledMods)?saved.enabledMods:["wild-garden","stoneworks"];
   $("homeModWildGarden").checked=enabled.includes("wild-garden");
   $("homeModForestLife").checked=enabled.includes("forest-life");
@@ -365,7 +374,10 @@ async function applyBundledContentPack(game,packId) {
   if(!["lush","sunlit","deepstone"].includes(packId))throw new Error("Unknown resource pack: "+packId);
   const root="./resource-packs/"+packId+"/";
   const manifestResponse=await fetch(root+"manifest.json");
-  if(!manifestResponse.ok)throw new Error("Could not load the "+packId+" resource pack manifest.");
+  if(!manifestResponse.ok){
+    if(manifestResponse.status===404)return null;
+    throw new Error("Could not load the "+packId+" resource pack manifest.");
+  }
   const manifestText=await manifestResponse.text();
   const manifest=JSON.parse(manifestText);
   const files=[new File([manifestText],"manifest.json",{type:"application/json"})];
@@ -607,7 +619,7 @@ function startGame(gameOptions = null, savedWorldId = null) {
         mode: engineMode,
         worldType: gameOptions ? "void" : "normal",
         enabledMods: contentLoadout.enabledMods,
-        texturePackPreset: "classic",
+        texturePackPreset: ["classic","lush","sunlit","deepstone"].includes(contentLoadout.pack) ? contentLoadout.pack : "classic",
         localPlayerId: myId,
         playerSkin: getPlayerSkin(),
         renderDistance: savedGameSettings.renderDistance || (isLowEndDevice() ? 2 : 4),
@@ -620,9 +632,9 @@ function startGame(gameOptions = null, savedWorldId = null) {
         renderScale: savedGameSettings.renderScale || (isLowEndDevice() ? 85 : 100),
         waterWaves: savedGameSettings.shaderWaterWaves !== false,
         waterShimmer: savedGameSettings.shaderWaterShimmer !== false,
-        colorGrading: savedGameSettings.shaderColorGrading === true,
-        warmLighting: savedGameSettings.shaderWarmLighting === true,
-        terrainDither: savedGameSettings.shaderTerrainDither === true,
+        colorGrading: savedGameSettings.shaderColorGrading !== false,
+        warmLighting: savedGameSettings.shaderWarmLighting !== false,
+        terrainDither: savedGameSettings.shaderTerrainDither !== false,
         waterTint: savedGameSettings.shaderWaterTint !== false,
         masterVolume: savedGameSettings.masterVolume !== undefined ? savedGameSettings.masterVolume : 90,
         sfxVolume: savedGameSettings.sfxVolume !== undefined ? savedGameSettings.sfxVolume : 100,
@@ -1770,7 +1782,7 @@ function loadSettings() {
       localStorage.getItem("pico_gui_settings") || "{}"
     );
 
-    $("themeSelect").value = saved.theme || "forest";
+    $("themeSelect").value = saved.theme || "storybook";
     $("inputMode").value = ["auto", "pc", "touchscreen"].includes(saved.inputMode) ? saved.inputMode : "auto";
     $("sprintMode").value = ["hold", "toggle"].includes(saved.sprintMode) ? saved.sprintMode : "toggle";
     $("hudPosition").value = ["top-left", "top-center", "top-right", "center-left", "center-right", "bottom-left", "bottom-center", "bottom-right"].includes(saved.hudPosition) ? saved.hudPosition : "top-right";
@@ -1940,7 +1952,7 @@ $("hudPosition").addEventListener("change", () => {
 });
 
 $("resetSettings").addEventListener("click", () => {
-  $("themeSelect").value = "forest";
+  $("themeSelect").value = "storybook";
   $("inputMode").value = "auto";
   $("sprintMode").value = "toggle";
   $("hudPosition").value = "top-right";

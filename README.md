@@ -1,7 +1,11 @@
-# BoxCraft 10.1.6
+# BoxCraft 10.1.7
 
 BoxCraft is a browser-based voxel game with a MicroPython server for Pico W-class
 devices and an optional Node.js bridge for Java-protocol clients.
+
+The default 10.1.7 presentation is Sunlit Storybook: warm menu colors, golden
+daylight, and a warmer procedural block-texture preset. Players can change the
+menu theme in Settings and choose another texture style from the start screen.
 
 ## Source layout
 

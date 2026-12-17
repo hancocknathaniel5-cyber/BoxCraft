@@ -1,4 +1,4 @@
-# BoxCraft 10.1.6 - World library and unique local world saves
+# BoxCraft 10.1.7 - Sunlit Storybook palette and texture preset
 # MicroPython / RP2350. Browser clients connect over WebSocket (port 8000).
 # TCP port 25565 provides a limited Minecraft Java 1.20.1 world preview: status/login,
 # Join Game, five browser-exported chunks, player visibility and optional resource pack.
@@ -19,7 +19,7 @@ import os
 import machine
 import rp2
 
-VERSION = '10.1.6-world-library'
+VERSION = '10.1.7-sunlit-storybook'
 GENERATOR_VERSION = 'boxcraft-terrain-9.0.0'
 WIFI_SSID = ''
 WIFI_PASSWORD = ''

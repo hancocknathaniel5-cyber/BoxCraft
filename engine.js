@@ -607,7 +607,7 @@
     const image=ctx.getImageData(0,0,canvas.width,canvas.height),data=image.data;
     const presets={
       lush:{r:1.015,g:1.075,b:0.965,s:1.045},
-      sunlit:{r:1.075,g:1.025,b:0.945,s:1.035},
+      sunlit:{r:1.08,g:1.045,b:0.925,s:1.11},
       deepstone:{r:0.945,g:0.965,b:1.055,s:0.96}
     };
     const p=presets[preset];if(!p)return;

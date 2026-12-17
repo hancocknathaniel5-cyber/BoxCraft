@@ -4,7 +4,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<title>BoxCraft – 10.1.6</title>
+<title>BoxCraft – 10.1.7</title>
 
 <style>
 :root {
@@ -1056,6 +1056,20 @@ body[data-theme="sunset"] {
   --border: #674a37;
 }
 
+body[data-theme="storybook"] {
+  --bg: #f5efd9;
+  --panel: #fff8e9;
+  --panel2: #f2e5c8;
+  --panel3: #e6d3ad;
+  --green: #66834a;
+  --green2: #bf7b3d;
+  --text: #3c3528;
+  --muted: #766c58;
+  --border: #d3bf96;
+  --orange: #bf7b3d;
+  color-scheme: light;
+}
+
 @media(max-width:800px) {
   .home-layout {
     grid-template-columns: 1fr;
@@ -1803,7 +1817,7 @@ body[data-theme="sunset"] {
   #pc-inventory { margin-top:0 !important; }
 }
 
-/* BoxCraft 10.1.5 — live Java worlds browser */
+/* BoxCraft 10.1.7 — live Java worlds browser */
 .minecraft-world-toolbar{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:18px 0 12px}
 .minecraft-world-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}
 .minecraft-world-card{display:flex;flex-direction:column;gap:12px;min-width:0;padding:17px;border:1px solid var(--border);border-radius:13px;background:linear-gradient(145deg,#17271e,#101a15)}
@@ -1819,7 +1833,7 @@ body[data-theme="sunset"] {
 .minecraft-world-status{min-height:19px;margin:10px 0;color:var(--green2);font-size:12px}
 @media(max-width:700px){.minecraft-world-list{grid-template-columns:1fr}.minecraft-world-toolbar{align-items:stretch;flex-direction:column}.minecraft-world-toolbar button{width:100%}}
 
-/* BoxCraft 10.1.5 — third-party Java player page */
+/* BoxCraft 10.1.7 — third-party Java player page */
 .third-party-entry{display:flex;align-items:center;justify-content:space-between;gap:18px;margin-top:18px;padding:20px 22px;border:1px solid #6f9c573d;border-radius:14px;background:linear-gradient(115deg,#203a29,#17251e 75%)}
 .third-party-entry h2{margin:5px 0;font-size:21px}
 .third-party-entry p{margin:5px 0 0;color:var(--muted);font-size:12px;line-height:1.55}
@@ -1851,18 +1865,110 @@ body[data-theme="sunset"] {
 .third-party-steps small{color:var(--muted);font-size:11px;line-height:1.5}
 .third-party-limit-note{margin-top:17px;line-height:1.65}
 @media(max-width:700px){.third-party-entry{align-items:stretch;flex-direction:column}.third-party-entry .primary{width:100%}.third-party-hero{align-items:flex-start;flex-direction:column;padding:23px 20px}.third-party-version{width:100%;grid-template-columns:1fr auto;align-items:center}.third-party-version small{grid-column:1/-1}.third-party-version strong{grid-column:1}.third-party-version b{grid-column:2;grid-row:2}.third-party-version span{grid-column:1/-1}.third-party-grid{grid-template-columns:1fr}.third-party-address-row{align-items:stretch;flex-direction:column}.third-party-address-row .primary{width:100%}.page-heading:has(#backToMulti){align-items:flex-start;flex-direction:column}}
+
+/* Sunlit Storybook palette: warm paper panels around a forest-green world scene. */
+body[data-theme="storybook"] {
+  background:
+    radial-gradient(ellipse at 50% -18%, #fff8df 0%, transparent 58%),
+    radial-gradient(ellipse at 90% 95%, #d8c89538, transparent 38%),
+    var(--bg);
+}
+body[data-theme="storybook"] .topbar { border-bottom-color:#bca77d66; }
+body[data-theme="storybook"] .brand,
+body[data-theme="storybook"] .nav button { color:var(--text); }
+body[data-theme="storybook"] .nav button:hover { color:#8d5d30;background:#ffffff90;border-color:var(--border); }
+body[data-theme="storybook"] .home-v2-hero {
+  border-color:#c49b5c;
+  background:
+    radial-gradient(ellipse at 77% 18%,#f2c56b45,transparent 34%),
+    linear-gradient(125deg,#536c49 0%,#3e5a43 47%,#304a46 100%);
+  box-shadow:0 28px 75px #6a533325,inset 0 1px #fff5d633;
+}
+body[data-theme="storybook"] .home-v2-copy h1 span { color:#f3d48f; }
+body[data-theme="storybook"] .home-v2-copy p,
+body[data-theme="storybook"] .home-v2-mini-link { color:#f2ead5; }
+body[data-theme="storybook"] .home-v2-hero .panel-button {
+  color:#fff5de;background:#ffffff12;border-color:#f3dfb855;
+}
+body[data-theme="storybook"] .home-live-dot,
+body[data-theme="storybook"] .home-ready i { background:#f0c66f;box-shadow:0 0 12px #f0c66f88; }
+body[data-theme="storybook"] .scene-sun { background:#ffe5a0;box-shadow:0 0 75px #ffe5a0aa; }
+body[data-theme="storybook"] .scene-cloud { background:#fff0cc;box-shadow:20px -12px 0 -2px #fff0cc,48px 0 0 #fff0cc; }
+body[data-theme="storybook"] .scene-island { background:linear-gradient(#8cab5b 0 24%,#98714a 24% 100%); }
+body[data-theme="storybook"] .scene-island i { background:#c5d889;box-shadow:60px 0 #c5d889,120px 0 #c5d889,180px 0 #c5d889; }
+body[data-theme="storybook"] .scene-water { background:repeating-linear-gradient(0deg,#397f83,#397f83 9px,#56a0a0 10px,#56a0a0 13px); }
+body[data-theme="storybook"] .home-v2-side,
+body[data-theme="storybook"] .home-content-manager,
+body[data-theme="storybook"] .home-v2-features article,
+body[data-theme="storybook"] .section-card,
+body[data-theme="storybook"] .setting,
+body[data-theme="storybook"] .world-library-toolbar,
+body[data-theme="storybook"] .saved-world-card,
+body[data-theme="storybook"] .world-library-empty,
+body[data-theme="storybook"] .world-lobby-state {
+  color:var(--text);background:linear-gradient(145deg,#fff9eb,#f3e7cc);
+  border-color:#d6c197;box-shadow:0 12px 32px #75603b18,inset 0 1px #fffefa;
+}
+body[data-theme="storybook"] .home-v2-side>p,
+body[data-theme="storybook"] .home-v2-system,
+body[data-theme="storybook"] .home-v2-features small,
+body[data-theme="storybook"] .home-content-heading p,
+body[data-theme="storybook"] .home-pack-label,
+body[data-theme="storybook"] .home-custom-pack label,
+body[data-theme="storybook"] .saved-world-details p,
+body[data-theme="storybook"] .saved-world-details small { color:#74684f; }
+body[data-theme="storybook"] .home-mode-card,
+body[data-theme="storybook"] .home-mod-panel,
+body[data-theme="storybook"] .home-pack-panel,
+body[data-theme="storybook"] .home-mod-toggle {
+  color:var(--text);background:#fffaf0;border-color:#dfcda8;
+}
+body[data-theme="storybook"] .home-mode-card:hover,
+body[data-theme="storybook"] .home-mod-toggle:hover { background:#f5e8ca;border-color:#9caa70; }
+body[data-theme="storybook"] .home-mode-card small,
+body[data-theme="storybook"] .home-mod-copy small,
+body[data-theme="storybook"] .home-content-subhead small { color:#786b53; }
+body[data-theme="storybook"] .home-mod-copy b,
+body[data-theme="storybook"] .home-content-subhead { color:#443c2e; }
+body[data-theme="storybook"] .home-mod-symbol,
+body[data-theme="storybook"] .home-mode-icon { color:#66834a;background:#e8efd9; }
+body[data-theme="storybook"] .home-content-status,
+body[data-theme="storybook"] .home-local-pill {
+  color:#536b3d;background:#edf2df;border-color:#c4d0a6;
+}
+body[data-theme="storybook"] .home-v2-features article>span { color:#b87338; }
+body[data-theme="storybook"] .home-v2 footer { color:#74684f; }
+body[data-theme="storybook"] .field label,
+body[data-theme="storybook"] .third-party-label { color:#5f543f; }
+body[data-theme="storybook"] .field input,
+body[data-theme="storybook"] .field select,
+body[data-theme="storybook"] .world-room-select,
+body[data-theme="storybook"] .home-pack-select,
+body[data-theme="storybook"] .third-party-address-row input {
+  color:#3e372a;background:#fffaf0;border-color:#cdb98f;
+}
+body[data-theme="storybook"] .mode-card {
+  color:#3e372a;background:linear-gradient(145deg,#fff9ea,#f0e2c3);border-color:#d5c197;
+}
+body[data-theme="storybook"] .mode-card p { color:#74684f; }
+body[data-theme="storybook"] .mode-card.selected { border-color:#82945d;box-shadow:0 0 0 2px #82945d28; }
+body[data-theme="storybook"] .home-v2-side .home-mode-card { border-color:#e0d1b3; }
+body[data-theme="storybook"] .third-party-hero {
+  border-color:#c49b5c;
+  background:radial-gradient(circle at 82% 45%,#f2c56b30,transparent 29%),linear-gradient(120deg,#536c49,#304a40 74%);
+}
 </style>
 </head>
 
-<body data-theme="forest">
+<body data-theme="storybook">
 
 <!-- ===================================================== -->
 <!-- HOME -->
 <!-- ===================================================== -->
 
 <section id="homeScreen" class="screen active"><div class="wrap home-v2">
-<header class="topbar"><div class="brand"><div class="logo"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div><div>BoxCraft<small>REALMS &amp; HORIZONS · 10.1.5</small></div></div><nav class="nav"><button id="navPlay">Play</button><button id="navMulti">Friends</button><button id="navMinecraftPlayers">Join Minecraft Players</button><button id="navMini">Minigames</button><button id="navSettings">Settings</button></nav></header>
-<main class="home-v2-main"><section class="home-v2-hero"><div class="home-v2-copy"><div class="eyebrow"><span class="home-live-dot"></span> WEBGPU SANDBOX · 10.1.5</div><h1>MAKE A WORLD<br><span>WORTH GETTING LOST IN.</span></h1><p>Explore a changing block world, build anything you can imagine, or bring friends into your adventure.</p><div class="home-v2-actions"><button class="primary" id="heroPlay">▶ PLAY SINGLEPLAYER</button><button class="panel-button" id="heroMulti">MULTIPLAYER</button><button class="panel-button" id="heroJoinMinecraftPlayers">JOIN MINECRAFT PLAYERS</button></div><button class="home-v2-mini-link" id="heroMini">Explore minigames <span>↗</span></button></div>
+<header class="topbar"><div class="brand"><div class="logo"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div><div>BoxCraft<small>REALMS &amp; HORIZONS · 10.1.7</small></div></div><nav class="nav"><button id="navPlay">Play</button><button id="navMulti">Friends</button><button id="navMinecraftPlayers">Join Minecraft Players</button><button id="navMini">Minigames</button><button id="navSettings">Settings</button></nav></header>
+<main class="home-v2-main"><section class="home-v2-hero"><div class="home-v2-copy"><div class="eyebrow"><span class="home-live-dot"></span> WEBGPU SANDBOX · 10.1.7</div><h1>MAKE A WORLD<br><span>WORTH GETTING LOST IN.</span></h1><p>Explore a changing block world, build anything you can imagine, or bring friends into your adventure.</p><div class="home-v2-actions"><button class="primary" id="heroPlay">▶ PLAY SINGLEPLAYER</button><button class="panel-button" id="heroMulti">MULTIPLAYER</button><button class="panel-button" id="heroJoinMinecraftPlayers">JOIN MINECRAFT PLAYERS</button></div><button class="home-v2-mini-link" id="heroMini">Explore minigames <span>↗</span></button></div>
 <div class="home-v2-scene" aria-hidden="true"><div class="scene-sun"></div><div class="scene-cloud cloud-a"></div><div class="scene-cloud cloud-b"></div><div class="scene-mountain mountain-back"></div><div class="scene-mountain mountain-front"></div><div class="scene-island"><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="scene-water"></div><div class="scene-pixel-player"></div></div><div class="home-v2-stats"><span>01 <b>CREATE</b></span><span>02 <b>EXPLORE</b></span><span>03 <b>PLAY TOGETHER</b></span></div></section>
 <aside class="home-v2-side"><div class="home-v2-side-head"><span class="eyebrow">QUICK START</span><span class="home-ready"><i></i> READY</span></div><h2>Start playing</h2><p>Choose how you want to enter your world.</p><button class="home-mode-card" id="quickCreative"><span class="home-mode-icon">▦</span><span><b>Creative</b><small>Build without limits</small></span><strong>→</strong></button><button class="home-mode-card" id="quickSurvival"><span class="home-mode-icon">⚒</span><span><b>Survival</b><small>Gather, craft and survive</small></span><strong>→</strong></button><div class="home-v2-divider"></div><div class="home-v2-system"><span>RENDERER</span><b>Three.js · WebGPU</b></div><div class="home-v2-system"><span>WORLD SAVES</span><b>This device</b></div><div class="home-v2-system"><span>ONLINE PLAY</span><b>BoxCraft host</b></div></aside></main>
 <section class="home-content-manager">
@@ -1883,7 +1989,7 @@ body[data-theme="sunset"] {
       <select id="homeTexturePack" class="home-pack-select">
         <option value="classic">Classic · original BoxCraft</option>
         <option value="lush">Lush Worlds · green and earthy</option>
-        <option value="sunlit">Sunlit Realms · bright and warm</option>
+        <option value="sunlit" selected>Sunlit Storybook · warm hand-painted tones</option>
         <option value="deepstone">Deepstone · cool and atmospheric</option>
         <option value="custom">Custom folder</option>
       </select>
@@ -2356,6 +2462,7 @@ body[data-theme="sunset"] {
           <small>Change the appearance of the menus.</small>
         </div>
         <select id="themeSelect">
+          <option value="storybook">Sunlit Storybook</option>
           <option value="forest">Forest</option>
           <option value="midnight">Midnight</option>
           <option value="sunset">Sunset</option>
@@ -2684,9 +2791,9 @@ body[data-theme="sunset"] {
 <div id="appToast"></div>
 
 <!-- The gameplay engine coordinates world simulation and dynamically loads the Three.js WebGPU renderer. -->
-<script src="engine.js?v=10.1.6-world-library"></script>
-<script src="mod-runtime.js?v=10.1.6-world-library"></script>
-<script src="qa-bot.js?v=10.1.6-world-library"></script>
-<script src="app.js?v=10.1.6-world-library"></script>
+<script src="engine.js?v=10.1.7-sunlit-storybook"></script>
+<script src="mod-runtime.js?v=10.1.7-sunlit-storybook"></script>
+<script src="qa-bot.js?v=10.1.7-sunlit-storybook"></script>
+<script src="app.js?v=10.1.7-sunlit-storybook"></script>
 </body>
 </html>
