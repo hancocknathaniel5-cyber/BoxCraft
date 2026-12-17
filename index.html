@@ -1,0 +1,2692 @@
+
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>BoxCraft – 10.1.6</title>
+
+<style>
+:root {
+  --bg: #101812;
+  --panel: #1b2920;
+  --panel2: #24352a;
+  --panel3: #304634;
+  --green: #83c957;
+  --green2: #a4e477;
+  --text: #f0f5eb;
+  --muted: #a2b39f;
+  --border: #3c5140;
+  --orange: #e7aa58;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+/* The game surface should not select text like a document. Form fields remain selectable. */
+html, body, body * {
+  -webkit-user-select: none;
+  user-select: none;
+}
+input, textarea, select, [contenteditable="true"], [contenteditable=""] {
+  -webkit-user-select: text;
+  user-select: text;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background:
+    radial-gradient(ellipse at 50% -20%, #354c37 0%, transparent 65%),
+    var(--bg);
+  color: var(--text);
+  font-family: Inter, Arial, sans-serif;
+  overflow-x: hidden;
+}
+
+body.reduced-motion *,
+body.reduced-motion *::before,
+body.reduced-motion *::after {
+  animation: none !important;
+  transition: none !important;
+}
+
+button, input, select {
+  font: inherit;
+}
+
+button {
+  color: inherit;
+  cursor: pointer;
+}
+
+button:focus-visible,
+input:focus-visible,
+select:focus-visible {
+  outline: 2px solid var(--green2);
+  outline-offset: 3px;
+}
+
+.screen {
+  display: none;
+  min-height: 100vh;
+}
+
+.screen.active {
+  display: block;
+}
+
+.wrap {
+  width: min(1160px, 94%);
+  margin: 0 auto;
+}
+
+.topbar {
+  height: 76px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  border-bottom: 1px solid #ffffff12;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 21px;
+  font-weight: 900;
+  letter-spacing: -.8px;
+}
+
+.logo {
+  width: 35px;
+  height: 35px;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  grid-template-rows: repeat(3, 1fr);
+  gap: 2px;
+  transform: rotate(-5deg);
+}
+
+.logo span {
+  background: var(--green);
+  border-radius: 2px;
+}
+
+.logo span:nth-child(2),
+.logo span:nth-child(4) {
+  background: #5b9e3d;
+}
+
+.logo span:nth-child(5) {
+  background: var(--green2);
+}
+
+.brand small {
+  display: block;
+  margin-top: 2px;
+  color: var(--muted);
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: 1.8px;
+}
+
+.nav {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.nav button,
+.secondary {
+  padding: 10px 14px;
+  color: var(--muted);
+  background: transparent;
+  border: 1px solid transparent;
+  border-radius: 7px;
+  font-size: 13px;
+}
+
+.nav button:hover,
+.secondary:hover {
+  color: white;
+  background: #ffffff0b;
+  border-color: var(--border);
+}
+
+.primary {
+  padding: 14px 21px;
+  color: #13200f;
+  background: var(--green);
+  border: 1px solid #b2ed83;
+  border-radius: 8px;
+  font-weight: 850;
+  box-shadow: 0 4px 0 #477a32;
+  transition: transform .12s, filter .12s;
+}
+
+.primary:hover {
+  filter: brightness(1.1);
+  transform: translateY(-2px);
+}
+
+.primary:active {
+  transform: translateY(2px);
+  box-shadow: none;
+}
+
+.panel-button {
+  padding: 12px 16px;
+  color: var(--text);
+  background: var(--panel2);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+}
+
+.panel-button:hover {
+  background: var(--panel3);
+}
+
+.eyebrow {
+  color: var(--green2);
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+}
+
+.muted {
+  color: var(--muted);
+}
+
+.home-layout {
+  display: grid;
+  grid-template-columns: 1.4fr .8fr;
+  gap: 24px;
+  padding: 42px 0 28px;
+}
+
+.hero {
+  position: relative;
+  min-height: 400px;
+  padding: clamp(25px, 5vw, 54px);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  overflow: hidden;
+  background:
+    linear-gradient(115deg, #293e2d 0%, #19291e 64%, #1d3021 100%);
+  border: 1px solid #59734b;
+  border-radius: 17px;
+}
+
+.hero::before {
+  content: "";
+  position: absolute;
+  width: 300px;
+  height: 300px;
+  right: -90px;
+  top: -110px;
+  border: 1px solid #ffffff0e;
+  border-radius: 50%;
+  box-shadow:
+    0 0 0 35px #ffffff05,
+    0 0 0 75px #ffffff04;
+}
+
+.hero h1 {
+  position: relative;
+  z-index: 1;
+  margin: 17px 0 12px;
+  max-width: 550px;
+  font-size: clamp(43px, 7vw, 76px);
+  line-height: .98;
+  letter-spacing: -4px;
+}
+
+.hero h1 span {
+  color: var(--green2);
+}
+
+.hero p {
+  position: relative;
+  z-index: 1;
+  max-width: 450px;
+  color: #c0d0bc;
+  line-height: 1.7;
+  font-size: 14px;
+}
+
+.hero-actions {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 18px;
+}
+
+.world-art {
+  position: absolute;
+  right: 4%;
+  bottom: 22px;
+  width: 245px;
+  height: 185px;
+  opacity: .85;
+  pointer-events: none;
+}
+
+.art-sun {
+  position: absolute;
+  right: 33px;
+  top: 0;
+  width: 42px;
+  height: 42px;
+  background: #e4c96d;
+  box-shadow: 0 0 35px #e4c96d88;
+}
+
+.art-hill {
+  position: absolute;
+  bottom: 0;
+  width: 100%;
+  height: 120px;
+  background: #527b3d;
+  clip-path: polygon(0 60%, 15% 60%, 35% 10%, 51% 40%, 72% 0, 100% 42%, 100% 100%, 0 100%);
+}
+
+.art-hill.two {
+  bottom: -5px;
+  height: 90px;
+  background: #315d36;
+  clip-path: polygon(0 32%, 32% 0, 57% 47%, 75% 23%, 100% 55%, 100% 100%, 0 100%);
+}
+
+.art-tree {
+  position: absolute;
+  bottom: 53px;
+  left: 90px;
+  width: 13px;
+  height: 43px;
+  background: #785333;
+}
+
+.art-tree::before {
+  content: "";
+  position: absolute;
+  width: 58px;
+  height: 62px;
+  left: -22px;
+  top: -49px;
+  background: #438e40;
+  clip-path: polygon(50% 0, 100% 48%, 80% 48%, 100% 75%, 0 75%, 20% 48%, 0 48%);
+}
+
+.hero-actions button {
+  position: relative;
+}
+
+.home-side {
+  display: grid;
+  gap: 15px;
+}
+
+.side-card {
+  padding: 21px;
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 13px;
+}
+
+.side-card h3 {
+  margin: 6px 0;
+  font-size: 17px;
+}
+
+.side-card p {
+  margin: 7px 0 14px;
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.status-line {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 9px 0;
+  border-bottom: 1px solid #ffffff10;
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.status-line:last-child {
+  border-bottom: 0;
+}
+
+.dot {
+  display: inline-block;
+  width: 7px;
+  height: 7px;
+  margin-right: 6px;
+  background: var(--green);
+  border-radius: 50%;
+  box-shadow: 0 0 9px var(--green);
+}
+
+.feature-row {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 13px;
+  padding: 10px 0 35px;
+}
+
+.feature {
+  padding: 18px;
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  background: #18251c;
+  border: 1px solid #304432;
+  border-radius: 10px;
+}
+
+.feature-icon {
+  width: 40px;
+  height: 40px;
+  display: grid;
+  place-items: center;
+  background: #304a31;
+  border-radius: 9px;
+  font-size: 20px;
+}
+
+.feature strong {
+  display: block;
+  font-size: 13px;
+}
+
+.feature small {
+  display: block;
+  margin-top: 5px;
+  color: var(--muted);
+  font-size: 11px;
+}
+
+/* Other menus */
+
+.subpage {
+  padding: 28px 0 60px;
+}
+
+.page-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin: 15px 0 27px;
+}
+
+.page-heading h1 {
+  margin: 7px 0;
+  font-size: clamp(30px, 5vw, 46px);
+  letter-spacing: -1.8px;
+}
+
+.back-button {
+  padding: 10px 14px;
+  color: var(--muted);
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 7px;
+}
+
+.section-card {
+  padding: 22px;
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 13px;
+}
+
+.field {
+  display: grid;
+  gap: 8px;
+  margin: 16px 0;
+}
+
+.field label {
+  color: #c3d2be;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.field input,
+.field select {
+  width: 100%;
+  padding: 13px;
+  color: white;
+  background: #101b14;
+  border: 1px solid #455d46;
+  border-radius: 7px;
+  outline: none;
+}
+
+.mode-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 16px;
+  margin: 23px 0;
+}
+
+.mode-card {
+  min-height: 175px;
+  padding: 21px;
+  text-align: left;
+  background: var(--panel2);
+  border: 2px solid var(--border);
+  border-radius: 12px;
+  transition: border-color .15s, background .15s;
+}
+
+.mode-card:hover {
+  background: #304734;
+}
+
+.mode-card.selected {
+  border-color: var(--green);
+  background: #2b422d;
+  box-shadow: inset 0 0 0 1px #83c95755;
+}
+
+.mode-card .big-icon {
+  font-size: 31px;
+}
+
+.mode-card h3 {
+  margin: 13px 0 5px;
+}
+
+.mode-card p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+.mode-card .mode-select {
+  display: inline-block;
+  margin-top: 13px;
+  color: var(--green2);
+  font-size: 11px;
+  font-weight: 800;
+  text-transform: uppercase;
+}
+
+.note {
+  padding: 12px 15px;
+  background: #e9ae4310;
+  border: 1px solid #ae874233;
+  border-radius: 7px;
+  color: #d8c7a5;
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+.wide-button {
+  width: 100%;
+  margin-top: 13px;
+}
+
+/* Multiplayer */
+
+.multiplayer-layout {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 18px;
+}
+
+#networkBoard {
+  width: 100%;
+  aspect-ratio: 1.25;
+  display: block;
+  background:
+    linear-gradient(#ffffff09 1px, transparent 1px),
+    linear-gradient(90deg, #ffffff09 1px, transparent 1px),
+    #121c15;
+  background-size: 24px 24px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  touch-action: none;
+}
+
+.connection-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 8px 10px;
+  color: var(--muted);
+  background: #101a13;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  font-size: 12px;
+}
+
+/* Mini games */
+
+.mini-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 14px;
+}
+
+.mini-card {
+  min-height: 190px;
+  padding: 20px;
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+}
+
+.mini-card .big-icon {
+  font-size: 32px;
+}
+
+.mini-card h3 {
+  margin: 14px 0 6px;
+}
+
+.mini-card p {
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+.coming-soon {
+  display: inline-block;
+  margin-top: 10px;
+  padding: 5px 8px;
+  color: #d4b47a;
+  background: #c0953820;
+  border-radius: 5px;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 1px;
+}
+
+/* Settings */
+
+.settings-list {
+  display: grid;
+  gap: 10px;
+  max-width: 700px;
+}
+
+.setting {
+  padding: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 9px;
+}
+
+.setting strong {
+  display: block;
+  font-size: 13px;
+}
+
+.setting small {
+  display: block;
+  margin-top: 5px;
+  color: var(--muted);
+  font-size: 11px;
+}
+
+.setting input[type=checkbox] {
+  width: 20px;
+  height: 20px;
+  accent-color: var(--green);
+}
+
+.setting input[type=range] {
+  width: 115px;
+  accent-color: var(--green);
+}
+
+.setting select {
+  padding: 8px;
+  color: white;
+  background: #101b14;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+}
+
+/* Staged world-loading overlay. It keeps the UI responsive while the engine builds the first nearby chunks. */
+.world-loading {
+  position:absolute; inset:0; z-index:9999; display:flex; align-items:center; justify-content:center;
+  padding:24px; background:radial-gradient(ellipse at 50% 34%,#29442f 0%,#101a14 58%,#080e0a 100%);
+  opacity:1; visibility:visible; transition:opacity .28s ease,visibility .28s ease;
+}
+.world-loading.is-leaving { opacity:0; visibility:hidden; pointer-events:none; }
+.world-loading-panel {
+  width:min(440px,94vw); padding:clamp(22px,5vw,36px); text-align:center;
+  background:#142219eF; border:1px solid #6c925b88; border-radius:18px;
+  box-shadow:0 24px 80px #0009,inset 0 1px #ffffff16;
+}
+.world-loading-mark { width:48px;height:48px;margin:0 auto 18px;display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:repeat(3,1fr);gap:3px;transform:rotate(-5deg); }
+.world-loading-mark span { background:var(--green);border-radius:3px;box-shadow:0 0 12px #83c95733; }
+.world-loading-mark span:nth-child(2),.world-loading-mark span:nth-child(4){background:#5b9e3d}
+.world-loading-mark span:nth-child(5){background:var(--green2)}
+.world-loading-kicker { color:var(--green2);font-size:10px;font-weight:900;letter-spacing:2.4px;text-transform:uppercase; }
+.world-loading-panel h2 { margin:10px 0 7px;font-size:clamp(24px,6vw,32px);letter-spacing:-1px; }
+.world-loading-detail { min-height:20px;margin:0;color:#b6c8b2;font-size:13px;line-height:1.5; }
+.world-loading-track { height:7px;margin:24px 0 12px;overflow:hidden;background:#ffffff16;border-radius:20px; }
+.world-loading-fill { width:25%;height:100%;background:linear-gradient(90deg,#5b9e3d,var(--green2));border-radius:20px;transition:width .25s ease; }
+.world-loading-step { color:#91a58d;font-size:10px;font-weight:800;letter-spacing:1.6px;text-transform:uppercase; }
+.world-loading-note { margin:18px 0 0;color:#7f927b;font-size:10px;line-height:1.5; }
+@media(prefers-reduced-motion:reduce){.world-loading,.world-loading-fill{transition:none}}
+@media(max-width:600px){.world-loading-panel{padding:25px 20px}.world-loading-note{font-size:9px}}
+
+/* Game */
+
+.game-screen {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  overflow: hidden;
+  background: #000;
+  z-index: 5;
+  touch-action: none;
+}
+
+#gv {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  display: block;
+  background: #111;
+  touch-action: none;
+}
+
+.game-top {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  right: 10px;
+  z-index: 70;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 9px;
+  pointer-events: none;
+}
+
+.game-top > * {
+  pointer-events: auto;
+}
+
+.game-title {
+  padding: 9px 12px;
+  background: #101b17dd;
+  border: 1px solid #ffffff25;
+  border-radius: 7px;
+  font-size: 12px;
+  font-weight: 800;
+  text-shadow: 0 1px 3px black;
+}
+
+.game-actions {
+  display: flex;
+  gap: 6px;
+}
+
+.game-actions button {
+  padding: 10px 13px;
+  color: white;
+  background: #101b17dd;
+  border: 1px solid #ffffff35;
+  border-radius: 7px;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.game-actions button:hover {
+  background: #38543b;
+}
+
+.game-hint {
+  position: absolute;
+  top: 62px;
+  left: 50%;
+  z-index: 65;
+  transform: translateX(-50%);
+  padding: 7px 12px;
+  color: #fff;
+  background: #111a;
+  border-radius: 5px;
+  font-size: 10px;
+  white-space: nowrap;
+  pointer-events: none;
+}
+
+.pause-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 100;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  background: #07100cbb;
+  backdrop-filter: blur(6px);
+}
+
+.pause-overlay.open {
+  display: flex;
+}
+
+.pause-panel {
+  width: min(400px, 94vw);
+  padding: 28px;
+  text-align: center;
+  background: #1b2b20;
+  border: 1px solid #58714e;
+  border-radius: 14px;
+  box-shadow: 0 18px 65px #0009;
+}
+
+.pause-panel h2 {
+  margin: 10px 0;
+  font-size: 30px;
+}
+
+.pause-panel p {
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+.pause-panel button {
+  width: 100%;
+  margin-top: 11px;
+}
+
+#appToast {
+  position: fixed;
+  left: 50%;
+  bottom: 25px;
+  z-index: 100000;
+  transform: translateX(-50%);
+  padding: 11px 16px;
+  color: white;
+  background: #14251b;
+  border: 1px solid var(--green);
+  border-radius: 8px;
+  font-size: 12px;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity .2s;
+}
+
+#appToast.visible {
+  opacity: 1;
+}
+
+footer {
+  padding: 20px 0 28px;
+  color: #778777;
+  text-align: center;
+  font-size: 11px;
+}
+
+/* Reskin the UI generated by engine.js. */
+
+#pc-engine-ui {
+  z-index: 60 !important;
+}
+
+#pc-hotbar {
+  bottom: 13px !important;
+  gap: 4px !important;
+}
+
+#pc-hotbar .pc-slot {
+  width: 49px !important;
+  height: 49px !important;
+  flex-basis: 49px !important;
+  background: #101b17e8 !important;
+  border: 2px solid #64745e !important;
+  border-radius: 7px !important;
+  box-shadow: 0 3px 12px #0008 !important;
+}
+
+#pc-hotbar .pc-slot.selected {
+  border: 3px solid #d8f2c4 !important;
+  background: #477041ee !important;
+}
+
+#pc-status {
+  top: 65px !important;
+  right: 12px !important;
+  padding: 8px 10px !important;
+  color: #eaf5e4 !important;
+  background: #101b17cc !important;
+  border: 1px solid #ffffff27 !important;
+  border-radius: 7px !important;
+}
+
+#gameScreen .pc-status {
+  bottom: 72px !important;
+  color: #fff !important;
+  text-shadow: 0 2px 4px #000 !important;
+}
+
+#pc-message {
+  top: 105px !important;
+  font-weight: 800 !important;
+}
+
+#pc-inventory {
+  background: #07100ccc !important;
+  backdrop-filter: blur(7px);
+}
+
+#pc-inventory {
+  margin-top: 0 !important;
+  padding: 18px !important;
+  background: linear-gradient(145deg,#1d2e25,#131f19) !important;
+  border: 1px solid #6b8c63 !important;
+  border-radius: 15px !important;
+  box-shadow: 0 20px 64px #000b !important;
+}
+
+#pc-inventory-header {
+  font-size: 20px !important;
+}
+
+#pc-inventory-header button,
+.pc-recipe button {
+  color: white !important;
+  background: #38543b !important;
+  border: 1px solid #66845c !important;
+  border-radius: 6px !important;
+}
+
+#pc-inventory-grid .pc-slot {
+  background: #101a14 !important;
+  border-color: #546752 !important;
+  border-radius: 6px !important;
+}
+
+#pc-inventory-grid .pc-slot.selected {
+  border: 2px solid var(--green2) !important;
+}
+
+.pc-recipe {
+  background: #263a2b !important;
+  border: 1px solid #415a43 !important;
+  border-radius: 7px !important;
+}
+
+#pc-mobile button {
+  color: white !important;
+  background: #17251ddd !important;
+  border: 2px solid #92b481 !important;
+  box-shadow: 0 3px 12px #0008 !important;
+}
+
+#pc-mobile button:active {
+  background: #54884a !important;
+}
+
+body.hide-performance #pc-status {
+  display: none !important;
+}
+
+
+/* BoxCraft menu refresh */
+.topbar { position:relative; }
+.nav button { color:#d5e5d0; font-weight:750; letter-spacing:.2px; }
+.nav button:hover { color:var(--green2); transform:translateY(-1px); }
+.hero {
+  min-height:430px;
+  isolation:isolate;
+  background:
+    radial-gradient(ellipse at 82% 28%, #9acb5730 0, transparent 34%),
+    linear-gradient(125deg,#304b32 0%,#1b3022 48%,#14231a 100%);
+  border-color:#72935c;
+  box-shadow:0 24px 70px #0005, inset 0 1px #ffffff18;
+}
+.hero::after {
+  content:"";
+  position:absolute; inset:auto 0 0; height:45%;
+  background:linear-gradient(transparent,#0b170e88);
+  z-index:0; pointer-events:none;
+}
+.hero h1 { text-shadow:0 5px 25px #0007; }
+.hero p { max-width:410px; }
+.hero-actions button { min-height:48px; }
+.hero .world-art { transform:scale(1.15); transform-origin:bottom right; filter:drop-shadow(0 10px 20px #0006); }
+.side-card { box-shadow:0 12px 30px #0002; }
+.feature { box-shadow:inset 0 1px #ffffff08; }
+.mini-card {
+  position:relative; overflow:hidden; min-height:230px;
+  display:flex; flex-direction:column; align-items:flex-start;
+  box-shadow:0 12px 30px #0002;
+  transition:transform .18s,border-color .18s,background .18s;
+}
+.mini-card:hover { transform:translateY(-4px); border-color:var(--green); background:#263b2b; }
+.mini-card .big-icon { width:54px;height:54px;display:grid;place-items:center;
+  border-radius:14px;background:#ffffff0c;border:1px solid #ffffff15; }
+.mini-card p { flex:1; }
+.mini-card .mini-play {
+  margin-top:14px;padding:10px 14px;border:1px solid #a6df7c;
+  border-radius:7px;background:var(--green);color:#15210f;font-weight:900;
+}
+.mini-card .mini-play:hover { filter:brightness(1.1); }
+.mini-card .mini-tag { color:var(--green2);font-size:10px;font-weight:900;letter-spacing:1.4px;margin-top:8px; }
+#miniObjective {
+  position:absolute;top:66px;left:50%;transform:translateX(-50%);
+  z-index:75;min-width:min(340px,88vw);padding:10px 15px;text-align:center;
+  color:#f5ffeF;background:#101b17e8;border:1px solid #a4e47799;
+  border-radius:9px;box-shadow:0 8px 25px #0007;pointer-events:none;
+}
+#miniObjective strong { display:block;color:var(--green2);font-size:12px;letter-spacing:1px;text-transform:uppercase; }
+#miniObjective span { display:block;margin-top:4px;font-size:12px; }
+#miniObjective[hidden] { display:none; }
+.bedwars-shop-button{position:absolute;right:16px;top:69px;z-index:90;pointer-events:auto;border:1px solid #e8c66c;background:linear-gradient(135deg,#9b692b,#d5a846);color:#241805;border-radius:10px;padding:10px 14px;font-weight:900;box-shadow:0 6px 20px #0007;cursor:pointer}
+.bedwars-shop-button kbd{margin-left:7px;padding:2px 5px;border-radius:4px;background:#24180530;font-size:10px}
+#bedwarsShopButton[hidden],#bedwarsShopModal[hidden]{display:none!important}
+.bedwars-shop-modal{position:absolute;inset:0;z-index:130;display:grid;place-items:center;padding:18px;box-sizing:border-box}
+.bedwars-shop-backdrop{position:absolute;inset:0;background:#07110ddd;backdrop-filter:blur(7px)}
+.bedwars-shop-panel{position:relative;width:min(760px,96vw);max-height:min(86vh,760px);overflow:auto;padding:20px;background:linear-gradient(155deg,#233c31,#14231d);border:1px solid #d5a84688;border-radius:18px;box-shadow:0 24px 80px #000b;color:#f7f4e9}
+.bedwars-shop-header{display:flex;align-items:flex-start;justify-content:space-between;gap:14px;border-bottom:1px solid #ffffff20;padding-bottom:14px;margin-bottom:14px}
+.bedwars-shop-header h2{margin:4px 0;font-size:23px}.bedwars-shop-header p{margin:6px 0 0;color:#e8d8a8;font-size:12px;font-weight:800}
+#bedwarsShopClose{width:38px;height:38px;border:1px solid #ffffff35;border-radius:9px;background:#ffffff12;color:white;font-size:24px;cursor:pointer}
+.bedwars-shop-category{grid-column:1/-1;padding:9px 2px 3px;color:#a8c8ed;font-size:10px;font-weight:900;letter-spacing:1.6px;border-bottom:1px solid #ffffff20;margin-top:3px}
+.bedwars-shop-items{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.bedwars-shop-item{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px;border:1px solid #ffffff20;background:#ffffff09;border-radius:11px}
+.bedwars-shop-item strong{display:block;font-size:13px}.bedwars-shop-item small{display:block;margin-top:4px;color:#c5d4c8;font-size:11px;line-height:1.35}
+.bedwars-shop-item button{flex:0 0 auto;min-width:76px;border:1px solid #e2c36e;border-radius:8px;padding:8px 10px;background:#d3aa4d;color:#261c08;font-weight:900;cursor:pointer}
+.bedwars-shop-item button:disabled{opacity:.42;cursor:not-allowed;filter:grayscale(1)}
+.bedwars-shop-footnote{margin:14px 0 0;color:#c7d5c9;font-size:11px;line-height:1.45}
+@media(max-width:600px){
+  #miniObjective { top:58px; }
+  .bedwars-shop-button{top:108px;right:10px;padding:8px 10px}
+  .bedwars-shop-panel{padding:14px;max-height:80vh}
+  .bedwars-shop-items{grid-template-columns:1fr}
+}
+@media(max-width:600px) {
+  .nav { gap:2px; }
+  .nav button { padding:7px 6px;font-size:10px; }
+  .hero { min-height:430px; }
+  .hero-actions { max-width:260px; }
+  .hero-actions button { flex:1 1 100%; }
+  .mini-card { min-height:210px; }
+  #miniObjective { top:58px; }
+}
+
+/* Theme options */
+
+body[data-theme="midnight"] {
+  --bg: #10131f;
+  --panel: #1c2133;
+  --panel2: #292e43;
+  --panel3: #343c56;
+  --green: #82a9ed;
+  --green2: #b3ceff;
+  --border: #414a68;
+}
+
+body[data-theme="sunset"] {
+  --bg: #211711;
+  --panel: #33231b;
+  --panel2: #493126;
+  --panel3: #604331;
+  --green: #e7a45e;
+  --green2: #ffd09c;
+  --border: #674a37;
+}
+
+@media(max-width:800px) {
+  .home-layout {
+    grid-template-columns: 1fr;
+    padding-top: 22px;
+  }
+
+  .hero {
+    min-height: 380px;
+  }
+
+  .home-side {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media(max-width:600px) {
+  .topbar {
+    height: 65px;
+  }
+
+  .nav button {
+    padding: 8px;
+    font-size: 11px;
+  }
+
+  .brand {
+    font-size: 17px;
+  }
+
+  .hero {
+    min-height: 400px;
+  }
+
+  .hero h1 {
+    font-size: 48px;
+    letter-spacing: -2px;
+  }
+
+  .world-art {
+    right: -35px;
+    opacity: .42;
+  }
+
+  .home-side {
+    grid-template-columns: 1fr;
+  }
+
+  .feature-row {
+    grid-template-columns: 1fr;
+  }
+
+  .mode-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .multiplayer-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .mini-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .game-title {
+    font-size: 10px;
+    padding: 8px;
+  }
+
+  .game-actions button {
+    padding: 9px;
+    font-size: 10px;
+  }
+
+  .game-hint {
+    top: 57px;
+    font-size: 9px;
+  }
+
+  #pc-hotbar {
+    gap: 2px !important;
+  }
+
+  #pc-hotbar .pc-slot {
+    width: 9.5vw !important;
+    height: 9.5vw !important;
+    flex-basis: 9.5vw !important;
+  }
+}
+
+
+/* =========================================================
+   BOXCRAFT VISUAL IDENTITY — MENU + GAME HUD
+   Lightweight CSS-only motion; no extra rendering loop.
+   ========================================================= */
+#homeScreen { position:relative; isolation:isolate; overflow:hidden; }
+#homeScreen::before, #homeScreen::after {
+  content:""; position:fixed; z-index:-1; pointer-events:none;
+}
+#homeScreen::before {
+  inset:0; opacity:.42;
+  background:linear-gradient(180deg,#7fc7d51a 0%,transparent 42%),
+    radial-gradient(ellipse at 78% 12%,#ffe8a52a,transparent 28%);
+}
+#homeScreen .topbar { border-bottom-color:#ffffff20; }
+#homeScreen .brand { font-size:25px; letter-spacing:-1px; text-shadow:0 3px 16px #0008; }
+#homeScreen .logo { width:42px;height:42px;gap:3px;filter:drop-shadow(0 5px 8px #0008); }
+#homeScreen .hero {
+  min-height:490px; border-radius:22px; border-color:#a6d8b15c;
+  background:linear-gradient(115deg,#18352bdc 0%,#193b39b8 48%,#142a31a8 100%);
+  box-shadow:0 28px 80px #0007,inset 0 1px #ffffff20;
+}
+#homeScreen .hero::before {
+  content:""; position:absolute; inset:-25% -10% auto auto; width:68%; height:125%;
+  border:1px solid #ffffff16; border-radius:50%;
+  box-shadow:0 0 0 35px #ffffff08,0 0 0 80px #ffffff05,0 0 0 130px #ffffff03;
+  animation:pc-orbit 36s linear infinite;
+}
+#homeScreen .hero::after {
+  content:""; position:absolute; inset:0; z-index:0; pointer-events:none;
+  background:linear-gradient(90deg,#0b2015a8 0%,#0b20154d 54%,transparent 100%),
+    linear-gradient(0deg,#07150c99,transparent 50%);
+}
+#homeScreen .hero > * { z-index:1; }
+#homeScreen .hero .world-art {
+  right:3%; bottom:0; width:min(48%,440px); height:78%; opacity:1;
+  transform:none; filter:drop-shadow(0 15px 25px #0008);
+}
+#homeScreen .art-sun { width:64px;height:64px;right:22%;top:8%;border-radius:50%;box-shadow:0 0 55px #f7d98a88; }
+#homeScreen .art-hill { height:54%; background:linear-gradient(140deg,#75a956,#315f42); }
+#homeScreen .art-hill.two { height:40%;background:linear-gradient(140deg,#427f4b,#1b493b); }
+#homeScreen .art-tree { transform:scale(1.35); transform-origin:bottom center; }
+#homeScreen .hero h1 { font-size:clamp(54px,7vw,88px); letter-spacing:-5px; }
+#homeScreen .hero h1 span { color:#b8f28c; text-shadow:0 0 28px #8bd76c45; }
+#homeScreen .hero-actions { max-width:440px; gap:10px; }
+#homeScreen .hero-actions button {
+  min-height:54px; padding:0 19px; border-radius:11px; font-size:12px;
+  letter-spacing:.8px; font-weight:900; box-shadow:0 7px 18px #0004;
+  transition:transform .18s,filter .18s,box-shadow .18s;
+}
+#homeScreen .hero-actions button:hover { transform:translateY(-3px);filter:brightness(1.12);box-shadow:0 12px 25px #0005; }
+#homeScreen .hero-actions .primary { background:linear-gradient(180deg,#b7f18d,#79c34e); }
+#homeScreen .panel-button { background:#122820c9;border-color:#a6d5aa66;backdrop-filter:blur(8px); }
+#homeScreen .side-card, #homeScreen .feature { backdrop-filter:blur(12px);background:#15271edb;border-color:#ffffff20;box-shadow:0 15px 40px #0003; }
+#homeScreen .nav button { border-radius:9px; }
+@keyframes pc-orbit { to { transform:rotate(360deg); } }
+
+/* Gameplay has its own restrained, readable visual language. */
+#pc-engine-ui { font-family:Inter,Arial,sans-serif !important; }
+#pc-hotbar {
+  bottom:max(18px,env(safe-area-inset-bottom)) !important; gap:7px !important;
+  padding:8px !important; border:1px solid #d5f4c54a !important;
+  border-radius:15px !important; background:linear-gradient(180deg,#0b1713d9,#07100eeF) !important;
+  box-shadow:0 12px 32px #0008,inset 0 1px #ffffff18 !important;
+  backdrop-filter:blur(9px);
+}
+#pc-hotbar .pc-slot {
+  width:52px !important;height:52px !important;flex-basis:52px !important;
+  border:1px solid #b6c8b54a !important;border-radius:10px !important;
+  background:linear-gradient(145deg,#263a32eF,#14231eeF) !important;
+  box-shadow:inset 0 1px #ffffff12,0 3px 7px #0005 !important;
+  transition:transform .12s,border-color .12s,background .12s !important;
+}
+#pc-hotbar .pc-slot:empty { background:linear-gradient(145deg,#111e19cc,#0a1411cc) !important;border-style:dashed !important;border-color:#8ba08a4d !important; }
+#pc-hotbar .pc-slot .pc-item-icon { width:38px !important;height:38px !important; }
+#pc-hotbar .pc-slot .pc-slot-count { right:4px !important;bottom:2px !important;font-size:12px !important;font-weight:900 !important;text-shadow:0 2px 3px #000,1px 1px #000 !important; }
+#pc-hotbar .pc-slot.selected {
+  transform:translateY(-9px) scale(1.08) !important;
+  border:2px solid #d8ff9c !important;
+  background:linear-gradient(145deg,#547f43,#294d2c) !important;
+  box-shadow:0 0 0 2px #17251c,0 0 0 4px #b6f27d9c,0 9px 18px #0009 !important;
+}
+#pc-hotbar .pc-slot.selected::after {
+  content:"";position:absolute;inset:-5px;border:1px solid #d8ff9c88;border-radius:13px;pointer-events:none;
+}
+#pc-status {
+  top:14px !important;left:14px !important;right:auto !important;
+  display:flex !important;align-items:center;gap:10px !important;padding:9px 13px !important;
+  background:#091510d9 !important;border:1px solid #d5f4c53d !important;
+  border-radius:12px !important;box-shadow:0 7px 22px #0006 !important;
+  backdrop-filter:blur(8px);font-size:13px !important;
+}
+#pc-status .pc-health,#pc-status .pc-hunger,#pc-status .pc-armor-status {
+  padding:4px 7px;border-radius:7px;background:#ffffff10;font-weight:900;
+}
+#pc-status .pc-health { color:#ff8585 !important;background:linear-gradient(90deg,#7f2525 calc(var(--level,100)*1%),#281b20 calc(var(--level,100)*1%)) !important;min-width:52px;text-align:center; }
+#pc-status .pc-hunger { color:#ffd27c !important;background:linear-gradient(90deg,#76511e calc(var(--level,100)*1%),#29231b calc(var(--level,100)*1%)) !important;min-width:52px;text-align:center; }
+#pc-status .pc-biome { color:#b9eea4 !important; }
+#pc-status .pc-coords { color:#d5e5dc !important;font-variant-numeric:tabular-nums; }
+#pc-crosshair {
+  width:18px;height:18px;display:grid;place-items:center;
+  color:#fff !important;font-size:23px !important;font-weight:400;
+  text-shadow:0 1px 3px #000,0 0 5px #000 !important;
+}
+#pc-message {
+  top:auto !important;bottom:105px !important;left:50% !important;
+  padding:8px 14px !important;border:1px solid #d5f4c555 !important;
+  border-radius:9px !important;background:#091510eF !important;
+  box-shadow:0 7px 20px #0007 !important;font-weight:800 !important;
+}
+#pc-mobile button { border-radius:13px !important;background:#0b1915eF !important; }
+@media(max-width:650px) {
+  #homeScreen .topbar { height:auto;min-height:62px;flex-wrap:wrap;padding:9px 0; }
+  #homeScreen .brand { font-size:20px; }
+  #homeScreen .nav { width:100%;justify-content:space-between; }
+  #homeScreen .nav button { flex:1;padding:9px 4px;font-size:10px; }
+  #homeScreen .hero { min-height:480px;padding:26px 21px; }
+  #homeScreen .hero h1 { font-size:54px;letter-spacing:-3px; }
+  #homeScreen .hero p { max-width:95%;font-size:13px; }
+  #homeScreen .hero .world-art { width:72%;height:43%;right:-5%;opacity:.58; }
+  #homeScreen .hero-actions { width:100%;max-width:none; }
+  #homeScreen .hero-actions button { min-height:48px; }
+  #pc-hotbar { bottom:max(10px,env(safe-area-inset-bottom)) !important;gap:3px !important;padding:5px !important;border-radius:11px !important; }
+  #pc-hotbar .pc-slot { width:9.4vw !important;height:9.4vw !important;flex-basis:9.4vw !important;max-width:48px !important;max-height:48px !important;border-radius:7px !important; }
+  #pc-hotbar .pc-slot .pc-item-icon { width:78% !important;height:78% !important; }
+  #pc-hotbar .pc-slot.selected { transform:translateY(-6px) scale(1.04) !important; }
+  #pc-status { top:7px !important;left:7px !important;gap:4px !important;padding:6px 7px !important;font-size:10px !important; }
+  #pc-status .pc-coords,#pc-status .pc-biome { display:none !important; }
+  #pc-message { bottom:83px !important;font-size:11px !important; }
+}
+@media(prefers-reduced-motion:reduce) { #homeScreen .hero::before { animation:none; } }
+
+
+
+/* 3.4: keep Items / Save / Pause anchored in the top-right on every screen size. */
+.game-actions {
+  position:fixed !important;
+  top:max(10px,env(safe-area-inset-top)) !important;
+  right:max(10px,env(safe-area-inset-right)) !important;
+  left:auto !important;
+  z-index:90 !important;
+  display:flex !important;
+  align-items:center;
+  justify-content:flex-end;
+  flex-wrap:nowrap;
+  gap:7px !important;
+  max-width:calc(100vw - 20px);
+}
+.game-actions button {
+  min-height:40px;
+  padding:9px 12px !important;
+  border-radius:10px !important;
+  background:linear-gradient(180deg,#1d3428ed,#0d1c15ed) !important;
+  border:1px solid #d5f4c555 !important;
+  box-shadow:0 6px 18px #0007,inset 0 1px #ffffff18;
+}
+@media(max-width:650px) {
+  .game-actions { top:max(7px,env(safe-area-inset-top)) !important;right:max(7px,env(safe-area-inset-right)) !important;gap:4px !important; }
+  .game-actions button { min-height:34px;padding:7px 8px !important;font-size:10px !important; }
+}
+
+/* BoxCraft 3.3: ready-room lobby and uncluttered HUD title. */
+/* BoxCraft 3.4: expanded mining, parkour and terrain systems. */
+.world-lobby-actions { display:flex;gap:9px;flex-wrap:wrap; }
+.world-lobby-state { margin-top:16px;padding:13px;border:1px solid var(--border);border-radius:11px;background:#0b1712a8; }
+.world-lobby-state-head { display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:12px; }
+#worldRoomReadyCount { color:var(--green2);font-weight:800; }
+.world-room-player-list { margin-top:11px;display:grid;gap:7px;color:var(--muted);font-size:12px; }
+.world-room-player { display:flex;align-items:center;justify-content:space-between;gap:8px;padding:8px 10px;background:#ffffff08;border:1px solid #ffffff10;border-radius:8px; }
+.world-room-player .player-ready { color:#9ee38b;font-weight:800; }
+.world-room-player .player-waiting { color:#e7c77b;font-weight:700; }
+.world-room-select { width:100%;padding:11px 12px;color:white;background:#101b14;border:1px solid var(--border);border-radius:7px; }
+.world-lobby-launch button { flex:1;min-width:120px; }
+.world-library-toolbar { display:flex;align-items:center;justify-content:space-between;gap:14px;margin-bottom:16px;padding:16px 18px;border:1px solid #83c95745;border-radius:14px;background:linear-gradient(120deg,#1d3428ed,#102018ed); }
+.world-library-toolbar > div:first-child { display:grid;gap:4px; }
+.world-library-toolbar strong { font-size:16px; }
+.world-library-toolbar .muted { font-size:12px; }
+.saved-world-list { display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,310px),1fr));gap:13px; }
+.saved-world-card { display:flex;align-items:center;justify-content:space-between;gap:14px;min-height:112px;padding:17px;border:1px solid var(--border);border-radius:13px;background:linear-gradient(145deg,#21352a,#15231b);box-shadow:0 10px 24px #0002; }
+.saved-world-details { min-width:0;display:grid;gap:5px; }
+.saved-world-details h2 { margin:0;color:var(--text);font-size:17px;overflow-wrap:anywhere; }
+.saved-world-details p,.saved-world-details small { margin:0;color:var(--muted);font-size:12px; }
+.saved-world-card .primary { flex:0 0 auto;min-height:40px;padding:10px 14px; }
+.world-library-empty { grid-column:1/-1;display:grid;justify-items:center;gap:9px;padding:48px 20px;text-align:center;border:1px dashed #83c95766;border-radius:15px;background:#102018aa; }
+.world-library-empty strong { font-size:19px;color:var(--text); }
+.world-library-empty p { margin:0;color:var(--muted);font-size:13px; }
+.game-top .game-title { position:fixed;top:auto;left:12px;right:auto;bottom:14px;z-index:75;max-width:min(36vw,280px);white-space:nowrap;overflow:hidden;text-overflow:ellipsis; }
+@media(max-width:650px) {
+  .world-lobby-actions button { flex:1 1 44%; }
+  .world-library-toolbar { align-items:stretch;flex-direction:column; }
+  .saved-world-card { align-items:stretch;flex-direction:column; }
+  .saved-world-card .primary { width:100%; }
+  .game-top .game-title { left:12px;bottom:144px;max-width:min(48vw,210px);font-size:10px;padding:7px 9px; }
+}
+
+/* =========================================================
+   BOXCRAFT LIQUID-GLASS PASS
+   CSS-only movement: transforms/opacity, no extra render loop.
+   ========================================================= */
+.screen.active { animation: pc-screen-in .30s cubic-bezier(.2,.75,.25,1) both; }
+@keyframes pc-screen-in {
+  from { opacity:0; transform:translateY(8px) scale(.995); }
+  to { opacity:1; transform:translateY(0) scale(1); }
+}
+#homeScreen {
+  background:
+    radial-gradient(ellipse at 18% 24%, #72d6bd18, transparent 34%),
+    radial-gradient(ellipse at 82% 72%, #a9e77d14, transparent 32%);
+}
+#homeScreen::before {
+  background:
+    radial-gradient(ellipse at 18% 24%, #9be8d51c 0 2%, transparent 28%),
+    radial-gradient(ellipse at 82% 72%, #b8ef8b16 0 2%, transparent 30%),
+    linear-gradient(120deg, transparent 20%, #ffffff08 48%, transparent 70%);
+  background-size:150% 150%, 160% 160%, 220% 100%;
+  animation:pc-glass-drift 22s ease-in-out infinite alternate;
+}
+#homeScreen::after {
+  inset:-25%; opacity:.22;
+  background:linear-gradient(112deg,transparent 42%,#c9ffe01c 49%,transparent 56%);
+  transform:translateX(-35%) rotate(-8deg);
+  animation:pc-glass-sweep 16s ease-in-out infinite;
+}
+@keyframes pc-glass-drift {
+  0% { background-position:0% 0%,100% 100%,0% 50%; }
+  100% { background-position:100% 80%,0% 20%,100% 50%; }
+}
+@keyframes pc-glass-sweep {
+  0%,35% { transform:translateX(-42%) rotate(-8deg); }
+  75%,100% { transform:translateX(42%) rotate(-8deg); }
+}
+#homeScreen .hero,
+#homeScreen .side-card,
+#homeScreen .feature,
+#miniScreen .mini-card {
+  position:relative;
+  isolation:isolate;
+  overflow:hidden;
+  border:1px solid #d5ffe04a;
+  background:
+    linear-gradient(135deg,#d9fff018,#ffffff05 35%,transparent 70%),
+    linear-gradient(145deg,#173b32d9,#12271fdc);
+  backdrop-filter:blur(18px) saturate(1.35);
+  -webkit-backdrop-filter:blur(18px) saturate(1.35);
+  box-shadow:0 18px 48px #0005,inset 0 1px #ffffff28,inset 0 -1px #ffffff0b;
+}
+#homeScreen .hero::before,
+#homeScreen .side-card::before,
+#homeScreen .feature::before,
+#miniScreen .mini-card::before {
+  content:"";
+  position:absolute;
+  z-index:0;
+  inset:-120% auto -120% -45%;
+  width:38%;
+  pointer-events:none;
+  transform:rotate(18deg);
+  background:linear-gradient(90deg,transparent,#ffffff16,transparent);
+  animation:pc-card-sheen 11s ease-in-out infinite;
+}
+#homeScreen .side-card::before { animation-duration:14s; }
+#homeScreen .feature::before { animation-duration:17s; }
+#miniScreen .mini-card:nth-child(2)::before { animation-delay:-4s; }
+#miniScreen .mini-card:nth-child(3)::before { animation-delay:-8s; }
+@keyframes pc-card-sheen {
+  0%,22% { left:-55%; opacity:0; }
+  35% { opacity:1; }
+  58%,100% { left:130%; opacity:0; }
+}
+#homeScreen .hero > *,
+#homeScreen .side-card > *,
+#homeScreen .feature > *,
+#miniScreen .mini-card > * { position:relative; z-index:1; }
+#homeScreen .hero {
+  background:
+    radial-gradient(ellipse at 80% 10%,#a7f5d01c,transparent 40%),
+    linear-gradient(120deg,#153a32d9,#102b31bd 58%,#172b2cba);
+  box-shadow:0 28px 90px #0007,inset 0 1px #ffffff35,inset 0 -1px #ffffff0c;
+}
+#homeScreen .art-sun {
+  animation:pc-sun-pulse 5s ease-in-out infinite alternate;
+}
+#homeScreen .art-hill { animation:pc-hill-float 9s ease-in-out infinite alternate; }
+#homeScreen .art-hill.two { animation-delay:-4s; }
+#homeScreen .art-tree { animation:pc-tree-sway 7s ease-in-out infinite alternate; }
+@keyframes pc-sun-pulse {
+  from { transform:scale(.94); filter:brightness(.92); }
+  to { transform:scale(1.08); filter:brightness(1.2); }
+}
+@keyframes pc-hill-float { from { translate:0 0; } to { translate:0 -7px; } }
+@keyframes pc-tree-sway { from { rotate:-1deg; } to { rotate:1deg; } }
+#homeScreen .nav button,
+#homeScreen .hero-actions button,
+#homeScreen .panel-button,
+#homeScreen .side-card button,
+#miniScreen .mini-play {
+  position:relative;
+  overflow:hidden;
+  isolation:isolate;
+  border:1px solid #d8ffe05c;
+  background:linear-gradient(135deg,#ffffff1c,#ffffff06 48%,#8fe0a018),#10271fd9;
+  box-shadow:0 8px 22px #0004,inset 0 1px #ffffff2a;
+  backdrop-filter:blur(12px) saturate(1.4);
+  -webkit-backdrop-filter:blur(12px) saturate(1.4);
+  transition:transform .22s cubic-bezier(.2,.8,.2,1),box-shadow .22s,border-color .22s,filter .22s;
+}
+#homeScreen .nav button::after,
+#homeScreen .hero-actions button::after,
+#homeScreen .panel-button::after,
+#homeScreen .side-card button::after,
+#miniScreen .mini-play::after {
+  content:"";
+  position:absolute; inset:0;
+  pointer-events:none;
+  opacity:0;
+  background:linear-gradient(115deg,transparent 25%,#ffffff35 48%,transparent 70%);
+  transform:translateX(-120%);
+  transition:transform .55s ease,opacity .2s;
+}
+#homeScreen .nav button:hover,
+#homeScreen .hero-actions button:hover,
+#homeScreen .panel-button:hover,
+#homeScreen .side-card button:hover,
+#miniScreen .mini-play:hover {
+  transform:translateY(-3px) scale(1.015);
+  border-color:#caff9c;
+  box-shadow:0 13px 28px #0006,0 0 22px #9eea7540,inset 0 1px #ffffff4a;
+  filter:brightness(1.12);
+}
+#homeScreen .nav button:hover::after,
+#homeScreen .hero-actions button:hover::after,
+#homeScreen .panel-button:hover::after,
+#homeScreen .side-card button:hover::after,
+#miniScreen .mini-play:hover::after {
+  opacity:1; transform:translateX(120%);
+}
+#homeScreen .hero-actions .primary,
+#homeScreen .side-card .primary {
+  color:#14210e;
+  background:linear-gradient(135deg,#d8ffac,#91d965 55%,#6ab74d);
+  border-color:#e4ffbd;
+  box-shadow:0 8px 24px #8dd65a45,inset 0 1px #ffffffa6,inset 0 -2px #386d2b55;
+}
+#homeScreen .side-card {
+  border-radius:18px;
+  transition:transform .25s,border-color .25s,box-shadow .25s;
+}
+#homeScreen .side-card:hover { transform:translateY(-4px);border-color:#baf39a99;box-shadow:0 22px 50px #0006,inset 0 1px #ffffff30; }
+#homeScreen .feature { border-radius:15px; }
+#miniScreen .mini-card {
+  border-radius:19px;
+  transition:transform .25s,border-color .25s,box-shadow .25s;
+}
+#miniScreen .mini-card:hover {
+  transform:translateY(-6px) scale(1.012);
+  border-color:#caff9c;
+  box-shadow:0 24px 55px #0007,0 0 25px #9fe87522,inset 0 1px #ffffff35;
+}
+#miniScreen .mini-card:nth-child(1) { background:linear-gradient(145deg,#183e39ed,#132a2cde); }
+#miniScreen .mini-card:nth-child(2) { background:linear-gradient(145deg,#3b3020e8,#1c281fdf); }
+#miniScreen .mini-card:nth-child(3) { background:linear-gradient(145deg,#38232de8,#1b2524df); }
+#miniScreen .mini-card .big-icon {
+  width:62px;height:62px;border-radius:18px;
+  background:linear-gradient(145deg,#ffffff25,#ffffff08);
+  border:1px solid #ffffff36;
+  box-shadow:inset 0 1px #ffffff44,0 8px 18px #0003;
+  font-size:32px;
+  transition:transform .25s;
+}
+#miniScreen .mini-card:hover .big-icon { transform:translateY(-3px) rotate(-5deg) scale(1.08); }
+#miniScreen .mini-play {
+  color:#efffe7;
+  border-radius:10px;
+  background:linear-gradient(135deg,#a4e477,#5da83f);
+  border-color:#d6ffb5;
+}
+#miniScreen .mini-card:nth-child(2) .mini-play { background:linear-gradient(135deg,#f3c477,#c88936);border-color:#ffe0a0;color:#241809; }
+#miniScreen .mini-card:nth-child(3) .mini-play { background:linear-gradient(135deg,#e99ca9,#b95d76);border-color:#ffc1cd;color:#260e16; }
+@media(prefers-reduced-motion:reduce) {
+  .screen.active,#homeScreen::before,#homeScreen::after,
+  #homeScreen .art-sun,#homeScreen .art-hill,#homeScreen .art-tree,
+  #homeScreen .side-card::before,#homeScreen .feature::before,
+  #homeScreen .hero::before,#miniScreen .mini-card::before {
+    animation:none !important;
+  }
+  #homeScreen .side-card,#miniScreen .mini-card,
+  #homeScreen .nav button,#homeScreen .hero-actions button { transition:none !important; }
+}
+@media(max-width:650px) {
+  #homeScreen .hero,#homeScreen .side-card,#homeScreen .feature,#miniScreen .mini-card {
+    backdrop-filter:blur(10px);
+    -webkit-backdrop-filter:blur(10px);
+  }
+  #miniScreen .mini-grid { grid-template-columns:1fr; }
+}
+
+
+/* BoxCraft 3.2 expansion: preserve the 3.1 menu and control polish */
+#homeScreen .brand { gap: 13px; }
+#homeScreen .hero { border-radius: 22px; box-shadow: 0 26px 70px #0005, inset 0 1px #ffffff30; }
+#homeScreen .hero h1 { text-shadow: 0 5px 28px #0006; }
+#homeScreen .hero p { max-width: 470px; }
+#homeScreen .nav button:focus-visible,
+#homeScreen button:focus-visible,
+#miniScreen button:focus-visible,
+#settingsScreen input:focus-visible,
+#settingsScreen select:focus-visible { outline: 3px solid #caff9c; outline-offset: 3px; }
+#settingsScreen .setting input[type=range] { width: min(220px, 42vw); accent-color: var(--green2); }
+#settingsScreen .controls-help { line-height: 1.6; }
+#settingsScreen .controls-help p { font-size: 13px; color: var(--text); }
+@media(max-width:650px) {
+  #homeScreen .topbar { align-items:flex-start; gap:14px; }
+  #homeScreen .nav { width:100%; display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:7px; }
+  #homeScreen .nav button { min-height:42px; }
+  #settingsScreen .setting { gap:12px; align-items:flex-start; }
+  #settingsScreen .setting select { max-width:48%; }
+  #settingsScreen .setting input[type=range] { width:44%; margin-top:10px; }
+  #settingsScreen .controls-help { padding:16px; }
+}
+
+
+
+/* BoxCraft 3.4.1 interface refinement */
+.game-top {
+  background: transparent;
+  border: 0;
+  box-shadow: none;
+  backdrop-filter: none;
+}
+.game-title { letter-spacing: .035em; font-weight: 800; text-shadow: 0 2px 8px #0009; }
+.game-seed-label { margin-right:6px;opacity:.72;font-size:9px;font-weight:750;letter-spacing:.035em; }
+.game-actions button {
+  border: 1px solid rgba(224,246,214,.24) !important;
+  background: linear-gradient(180deg,#263d31ee,#14241cee) !important;
+  border-radius: 9px !important;
+  box-shadow: 0 3px 12px #0005;
+  transition: transform .14s ease, border-color .14s ease, background .14s ease;
+}
+.game-actions button:hover { transform: translateY(-2px); border-color: #b7dc9b !important; background: #35543d !important; }
+#pc-hotbar .pc-slot { transition: transform .12s ease, border-color .12s ease, background .12s ease; }
+#pc-hotbar .pc-slot.selected { box-shadow: 0 0 0 2px #d8f2c466, 0 5px 16px #0009 !important; }
+#pc-status { backdrop-filter: blur(10px); box-shadow: 0 5px 18px #0005; }
+#miniObjective {
+  border: 1px solid rgba(221,246,205,.24);
+  border-radius: 12px;
+  background: linear-gradient(135deg,rgba(13,28,21,.90),rgba(22,42,30,.76));
+  box-shadow: 0 8px 24px #0005;
+  backdrop-filter: blur(10px);
+}
+@media (max-width: 700px) {
+  .game-top { border-radius: 0 0 12px 12px; padding: 6px 8px; gap: 6px; }
+  .game-actions { gap: 5px; }
+  .game-actions button { min-height: 36px; padding: 6px 9px; font-size: 11px; }
+  #pc-hotbar .pc-slot.selected { transform: translateY(-5px) scale(1.035); }
+}
+
+
+/* UPDATE ID: 10.1.2-terrain-retry - LED/Bootsel update */
+.hero-actions { display:flex; flex-wrap:wrap; gap:10px; }
+.hero-actions button { min-height:46px; border-radius:12px; box-shadow:0 8px 22px #0003; }
+.nav button { border-radius:10px; transition:transform .16s ease,background .16s ease; }
+.nav button:hover,.hero-actions button:hover { transform:translateY(-2px); }
+.mini-grid { gap:16px; }
+.mini-card { position:relative; overflow:hidden; border-radius:18px; border:1px solid #ffffff20; background:linear-gradient(145deg,#293f35,#1b2926 70%); box-shadow:0 14px 34px #0003; }
+.mini-card:nth-child(1) { background:linear-gradient(145deg,#254f65,#192b40 75%); }
+.mini-card:nth-child(2) { background:linear-gradient(145deg,#65304d,#2e203b 75%); }
+.mini-card:nth-child(3) { background:linear-gradient(145deg,#27634d,#1c3430 75%); }
+.mini-card:nth-child(4) { background:linear-gradient(145deg,#395b75,#252b49 75%); }
+.mini-card:nth-child(5) { background:linear-gradient(145deg,#7a5730,#392c28 75%); }
+.mini-card .big-icon { filter:drop-shadow(0 5px 8px #0006); }
+.mini-play { border-radius:10px; min-height:42px; }
+#graphicsApiSelect { min-width:190px; }
+.pc-switch { display:inline-flex; align-items:center; cursor:pointer; flex:0 0 auto; }
+.pc-switch input { position:absolute; opacity:0; width:1px; height:1px; }
+.pc-switch-track { width:54px; height:30px; border-radius:999px; background:#59616b; border:1px solid rgba(255,255,255,.2); display:flex; align-items:center; padding:3px; transition:background .18s ease, box-shadow .18s ease; }
+.pc-switch-knob { width:22px; height:22px; border-radius:50%; background:#fff; box-shadow:0 2px 6px #0006; transform:translateX(0); transition:transform .18s ease; }
+.pc-switch input:checked + .pc-switch-track { background:#259b64; box-shadow:0 0 0 3px #259b6428; }
+.pc-switch input:checked + .pc-switch-track .pc-switch-knob { transform:translateX(24px); }
+.pc-switch input:focus-visible + .pc-switch-track { outline:3px solid #8bc7ff; outline-offset:3px; }
+@media (max-width:680px) { .hero-actions { display:grid; grid-template-columns:1fr; } .hero-actions button { width:100%; } #graphicsApiSelect { max-width:48%; min-width:0; } }
+
+/* BoxCraft 5.0.0 Unified Menu & Glass Identity (respects Forest, Midnight & Sunset themes). */
+#homeScreen, #playScreen, #multiScreen, #miniScreen, #settingsScreen { color:var(--text); }
+#homeScreen { background:radial-gradient(ellipse at 50% -10%, color-mix(in srgb, var(--green) 16%, transparent), transparent 62%), var(--bg); overflow:hidden; isolation:isolate; }
+#homeScreen .wrap { position:relative; z-index:1; }
+#homeScreen .wrap::before, #homeScreen .wrap::after {
+  content:""; position:fixed; z-index:-1; pointer-events:none; border-radius:50%;
+  filter:blur(48px); opacity:.22; background:radial-gradient(circle, var(--green2) 0%, var(--green) 32%, transparent 72%);
+  width:390px;height:390px; animation:pcGlassDrift 24s ease-in-out infinite alternate;
+}
+#homeScreen .wrap::before { top:10%; right:-90px; }
+#homeScreen .wrap::after { bottom:-190px; left:8%; width:480px;height:480px; animation-delay:-9s; opacity:.14; }
+@keyframes pcGlassDrift { 0%{transform:translate3d(-12px,10px,0) scale(.92)} 100%{transform:translate3d(35px,-28px,0) scale(1.12)} }
+#homeScreen .topbar, #playScreen .section-card, #multiScreen .section-card, #settingsScreen .setting {
+  background:linear-gradient(145deg, color-mix(in srgb, var(--panel2) 92%, #000), color-mix(in srgb, var(--panel) 94%, #000)) !important;
+  border:1px solid var(--border) !important; color:var(--text) !important;
+  box-shadow:0 16px 42px rgba(0,0,0,.28), inset 0 1px 0 rgba(255,255,255,.07);
+}
+#homeScreen .topbar { border-radius:18px; padding:0 18px; margin-top:12px; }
+#homeScreen .eyebrow { color:var(--green2) !important; }
+#homeScreen .logo span { background:var(--green) !important; box-shadow:0 0 10px color-mix(in srgb, var(--green) 35%, transparent); }
+#homeScreen .logo span:nth-child(5) { background:var(--green2) !important; }
+#playScreen .primary, #multiScreen .primary {
+  color:#111c0c !important; background:linear-gradient(180deg, var(--green2), var(--green)) !important;
+  border:1px solid color-mix(in srgb, var(--green2) 70%, #fff) !important; border-radius:11px !important;
+}
+#homeScreen .nav button:hover { border-color:var(--green2) !important; }
+#miniScreen .mini-play { border-radius:10px; }
+#pcHitMarker { position:absolute; left:50%; top:50%; transform:translate(-50%,-50%) scale(.55) rotate(0deg); z-index:62; pointer-events:none; color:#ffefb0; font:900 38px/1 Arial,sans-serif; text-shadow:0 2px 3px #000,0 0 8px #ff5b42,0 0 16px #fff; opacity:0; transition:opacity .08s,transform .08s; }
+#pcHitMarker.show { opacity:1; transform:translate(-50%,-50%) scale(1.12) rotate(45deg); }
+@media (prefers-reduced-motion:reduce) { #homeScreen .world-art,#homeScreen .wrap::before,#homeScreen .wrap::after { animation:none !important; } }
+
+
+/* 4.12 home-screen visual rebuild */
+.home-v2{width:min(1320px,94%);position:relative}.home-v2 .topbar{height:82px;border-bottom-color:#ffffff18}.home-v2-main{display:grid;grid-template-columns:minmax(0,1.65fr) minmax(270px,.72fr);gap:20px;padding:26px 0 18px}
+.home-v2-hero{position:relative;min-height:570px;overflow:hidden;border:1px solid #6b9470;border-radius:22px;background:linear-gradient(125deg,#203c2e,#1b3029 48%,#14232a);box-shadow:0 28px 80px #0006}.home-v2-hero:before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 74% 35%,#9bd7a622,transparent 42%),linear-gradient(0deg,#101c1b66,transparent 58%);pointer-events:none}
+.home-v2-copy{position:relative;z-index:3;padding:clamp(28px,5vw,58px);max-width:680px}.home-v2-copy .eyebrow{display:flex;align-items:center;gap:9px}.home-live-dot,.home-ready i{width:7px;height:7px;border-radius:50%;background:#a4e477;box-shadow:0 0 12px #a4e477}
+.home-v2-copy h1{font-size:clamp(39px,5.6vw,72px);line-height:.98;letter-spacing:-3px;margin:28px 0 18px}.home-v2-copy h1 span{color:#b4ed8c}.home-v2-copy p{max-width:440px;color:#c5d5c7;font-size:15px;line-height:1.75}.home-v2-actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:27px}.home-v2-mini-link{border:0;background:transparent;color:#c8dfc7;font-weight:750;margin-top:18px;padding:8px 0}.home-v2-mini-link span{color:#a4e477;margin-left:8px}
+.home-v2-scene{position:absolute;right:0;bottom:0;width:58%;height:78%;overflow:hidden;pointer-events:none}.scene-sun{position:absolute;width:74px;height:74px;border-radius:50%;right:19%;top:5%;background:#f4d58c;box-shadow:0 0 65px #f4d58c88}.scene-cloud{position:absolute;height:19px;width:110px;background:#d7e8d8;border-radius:3px;opacity:.72;box-shadow:20px -12px 0 -2px #d7e8d8,48px 0 0 #d7e8d8}.cloud-a{top:19%;left:20%}.cloud-b{top:34%;right:9%;transform:scale(.7)}
+.scene-mountain{position:absolute;bottom:20%;width:0;height:0;border-left:190px solid transparent;border-right:190px solid transparent;border-bottom:260px solid #496d56;filter:drop-shadow(0 10px 0 #203c31)}.mountain-back{right:18%;bottom:22%;border-bottom-color:#547e61;transform:scale(1.12)}.mountain-front{right:-2%;border-bottom-color:#31583f;transform:scale(.9)}
+.scene-island{position:absolute;bottom:16%;left:13%;width:70%;height:94px;background:linear-gradient(#6f9e54 0 24%,#765b3b 24% 100%);clip-path:polygon(0 0,100% 0,86% 54%,68% 100%,25% 100%,9% 55%)}.scene-island i{position:absolute;width:18%;height:20%;background:#a5c96d;top:3%;left:10%;box-shadow:60px 0 #a5c96d,120px 0 #a5c96d,180px 0 #a5c96d}.scene-water{position:absolute;bottom:0;left:0;right:0;height:18%;background:repeating-linear-gradient(0deg,#286f79,#286f79 9px,#328995 10px,#328995 13px);opacity:.88}.scene-pixel-player{position:absolute;bottom:31%;left:48%;width:20px;height:42px;background:#d3b18a;box-shadow:0 16px 0 7px #3b6d9a,0 31px 0 -2px #342f2b}
+.home-v2-stats{position:absolute;z-index:4;bottom:22px;left:clamp(28px,5vw,58px);display:flex;gap:25px;color:#91b49b;font-size:10px;letter-spacing:1.2px}.home-v2-stats b{color:#e4f0e2;margin-left:5px}
+.home-v2-side{padding:26px 22px;background:linear-gradient(160deg,#263a30,#1b2a25);border:1px solid #49624d;border-radius:22px;box-shadow:0 25px 60px #0004}.home-v2-side-head{display:flex;align-items:center;justify-content:space-between}.home-ready{display:flex;align-items:center;gap:7px;font-size:10px;color:#b5e69b;font-weight:800}.home-v2-side h2{font-size:27px;margin:25px 0 5px}.home-v2-side>p{font-size:12px;color:#aabdad;margin:0 0 20px}
+.home-mode-card{width:100%;display:flex;align-items:center;gap:13px;text-align:left;padding:15px;margin:9px 0;background:#ffffff08;border:1px solid #ffffff19;border-radius:13px;transition:.16s}.home-mode-card:hover{background:#ffffff13;border-color:#a4e47788;transform:translateY(-2px)}.home-mode-icon{width:42px;height:42px;display:grid;place-items:center;background:#83c95725;border-radius:11px;color:#b4ed8c;font-size:22px}.home-mode-card span:nth-child(2){display:grid;gap:4px;flex:1}.home-mode-card b{font-size:14px}.home-mode-card small{font-size:11px;color:#a7b9aa}.home-mode-card strong{font-size:20px;color:#b4ed8c}
+.home-v2-divider{height:1px;background:#ffffff18;margin:22px 0 14px}.home-v2-system{display:flex;justify-content:space-between;gap:10px;padding:9px 0;font-size:10px;color:#9eb09f}.home-v2-system b{color:#e1eadf;font-size:11px}
+.home-v2-features{display:grid;grid-template-columns:repeat(3,1fr);gap:13px;padding:4px 0 24px}.home-v2-features article{display:flex;align-items:center;gap:13px;padding:17px;background:#1a2921;border:1px solid #344a39;border-radius:13px}.home-v2-features article>span{font-size:24px;color:#a4e477}.home-v2-features article div{display:grid;gap:5px}.home-v2-features b{font-size:12px}.home-v2-features small{font-size:11px;color:#9fb09f}.home-v2 footer{padding:12px 0 28px;color:#728b76;font-size:10px;letter-spacing:2px}
+@media(max-width:850px){.home-v2-main{grid-template-columns:1fr}.home-v2-hero{min-height:570px}.home-v2-side{display:grid;grid-template-columns:1fr 1fr;gap:8px}.home-v2-side-head,.home-v2-side h2,.home-v2-side>p,.home-v2-divider,.home-v2-system{grid-column:1/-1}.home-v2-features{grid-template-columns:1fr}}
+@media(max-width:560px){.home-v2 .topbar{height:auto;min-height:70px;flex-wrap:wrap;padding:12px 0}.home-v2 .nav{width:100%;overflow:auto}.home-v2 .nav button{padding:8px 10px}.home-v2-hero{min-height:620px}.home-v2-copy{padding:27px 23px}.home-v2-copy h1{font-size:40px}.home-v2-scene{width:100%;height:55%;opacity:.8}.home-v2-stats{gap:9px;left:20px;bottom:14px;font-size:8px}.home-v2-side{display:block}.home-v2-features{grid-template-columns:1fr}}
+
+
+/* 4.13 start-menu content loadout */
+.home-content-manager{margin:8px 0 23px;padding:24px;background:linear-gradient(145deg,#1d3028,#182720);border:1px solid #405a45;border-radius:20px;box-shadow:0 20px 55px #0003}
+.home-content-heading{display:flex;align-items:flex-start;justify-content:space-between;gap:15px;margin-bottom:19px}
+.home-content-heading h2{margin:7px 0 5px;font-size:25px;letter-spacing:-.7px}
+.home-content-heading p{margin:0;color:#a9bcad;font-size:12px;line-height:1.55;max-width:570px}
+.home-local-pill{display:flex;align-items:center;gap:7px;padding:7px 10px;border:1px solid #5b7757;background:#8ac86712;border-radius:30px;color:#b8e4a0;font-size:9px;font-weight:850;letter-spacing:1px;white-space:nowrap}
+.home-local-pill i{width:7px;height:7px;border-radius:50%;background:#a4e477;box-shadow:0 0 10px #a4e477}
+.home-content-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:17px}
+.home-mod-panel,.home-pack-panel{padding:16px;background:#0c191322;border:1px solid #ffffff15;border-radius:14px;min-width:0}
+.home-content-subhead{display:flex;justify-content:space-between;gap:12px;align-items:center;margin-bottom:12px;color:#dcebdd;font-size:10px;letter-spacing:1.2px}
+.home-content-subhead small{color:#8ba08e;font-size:9px;letter-spacing:.3px}
+.home-mod-toggle{display:flex;align-items:center;gap:11px;padding:11px 9px;margin:6px 0;border:1px solid #ffffff12;background:#ffffff05;border-radius:11px;cursor:pointer;transition:background .15s,border-color .15s}
+.home-mod-toggle:hover{background:#ffffff0c;border-color:#78996d66}
+.home-mod-toggle input{width:16px;height:16px;accent-color:#91ce67;flex:0 0 auto}
+.home-mod-symbol{width:35px;height:35px;display:grid;place-items:center;border-radius:10px;background:#a5d17a1b;color:#b8e889;font-size:20px}
+.home-mod-copy{display:grid;gap:3px;flex:1;min-width:0}
+.home-mod-copy b{font-size:12px;color:#eef6eb}
+.home-mod-copy small{font-size:10px;color:#9bad9e;line-height:1.4}
+.home-mod-toggle em{font-style:normal;color:#98bd83;font-size:8px;font-weight:850;letter-spacing:1px}
+.home-pack-label,.home-custom-pack label{display:block;color:#a9bdab;font-size:10px;font-weight:800;letter-spacing:.8px;margin:13px 0 7px}
+.home-pack-select{width:100%;padding:11px 12px;color:#eef5e9;background:#15251c;border:1px solid #4d6852;border-radius:9px;font:inherit;font-size:12px}
+.home-custom-pack{margin-top:13px;padding-top:12px;border-top:1px solid #ffffff16}
+.home-custom-pack input{width:100%;max-width:100%;color:#c5d3c7;font-size:10px}
+.home-clear-pack{margin-top:8px;padding:7px 9px;background:#ffffff08;border:1px solid #ffffff20;border-radius:7px;color:#c2d0c2;font-size:10px}
+.home-content-status{margin:13px 0 0;padding:9px 10px;background:#8fc76712;border:1px solid #8fc76730;border-radius:8px;color:#bbdda8;font-size:10px}
+#pc-engine-ui .pc-status{left:50%;transform:translateX(-50%);top:12px;gap:12px;padding:10px 16px;background:linear-gradient(135deg,#10251deF,#13212beF);border:1px solid #a1cc8b77;border-radius:13px;box-shadow:0 8px 28px #0007,0 0 0 3px #ffffff08;backdrop-filter:blur(12px);white-space:nowrap}
+#pc-engine-ui .pc-hotbar{gap:5px;padding:7px;background:linear-gradient(180deg,#1a2e25eF,#0d1817f2);border:1px solid #a8c99a88;border-radius:14px;box-shadow:0 10px 30px #0008,0 0 0 3px #ffffff0a;backdrop-filter:blur(10px)}
+#pc-engine-ui .pc-slot{width:47px;height:47px;border:1px solid #b6c4b566;border-radius:8px;background:linear-gradient(145deg,#314237,#15241e);box-shadow:inset 0 1px #ffffff18;transition:transform .12s,border-color .12s,background .12s}
+#pc-engine-ui .pc-slot.selected{border:2px solid #d5f3b1;background:linear-gradient(145deg,#4a6644,#203b2a);box-shadow:0 0 0 2px #101b17,0 0 16px #a7e47c55;transform:translateY(-4px)}
+#pc-engine-ui .pc-slot .pc-item-icon{width:33px;height:33px;filter:drop-shadow(1px 2px 2px #0009)}
+#pc-engine-ui .pc-inventory{background:linear-gradient(145deg,#263a31,#18261f);border:1px solid #8ca681;border-radius:16px;box-shadow:0 25px 80px #000c;color:#ecf4e9;padding:16px}
+#pc-engine-ui .pc-inventory-head{color:#f1f7ed;border-bottom:1px solid #ffffff22}
+#pc-engine-ui .pc-inventory-head button{background:#273c30;color:#f5fff0;border:1px solid #6a8769;border-radius:7px}
+#pc-engine-ui .pc-tabs button{background:#1b2c23;color:#b9cbb9;border:1px solid #4b624d;border-radius:8px}
+#pc-engine-ui .pc-tabs button.active{background:#527b43;color:#fff;border-color:#abd48c}
+#pc-engine-ui .pc-slot-count{color:#fff;text-shadow:1px 1px 3px #000}
+#pc-engine-ui .pc-offhand-slot{background:linear-gradient(145deg,#566c4d,#263a2d);border:1px solid #d1dca2;border-radius:8px;color:#f4f7e9}
+#pc-engine-ui .pc-breakbar{height:8px;width:118px;border-radius:8px;border-color:#e5efdb}
+@media(max-width:850px){.home-content-grid{grid-template-columns:1fr}.home-content-heading{flex-direction:column}.home-local-pill{align-self:flex-start}}
+@media(max-width:560px){.home-content-manager{padding:17px}.home-mod-toggle em{display:none}.home-content-heading h2{font-size:22px}#pc-engine-ui .pc-status{max-width:96vw;gap:7px;padding:7px 9px;font-size:10px;overflow:auto}#pc-engine-ui .pc-slot{width:36px;height:38px}#pc-engine-ui .pc-hotbar{gap:2px;padding:4px;max-width:96vw}}
+
+
+#pc-engine-ui .pc-recipe-search{width:100%;margin:7px 0 10px;padding:9px 11px;background:#172820;border:1px solid #6c866b;border-radius:8px;color:#eff8eb;font-size:12px}
+#pc-engine-ui .pc-recipe-search::placeholder{color:#93a795}
+#pc-engine-ui .pc-craft-recipe-row{width:100%;display:block;text-align:left;padding:8px 10px;margin:4px 0;background:#1a2c22;border:1px solid #47624a;border-radius:8px;color:#dce9d8;font-size:10px;line-height:1.45;cursor:pointer}
+#pc-engine-ui .pc-craft-recipe-row:hover{background:#304d35;border-color:#a1cf7e;color:#fff}
+#pc-engine-ui .pc-craft-recipe-row[hidden]{display:none}
+#pc-engine-ui .pc-offhand-slot{cursor:pointer;box-shadow:inset 0 1px #ffffff20,0 3px 8px #0005}
+#pc-engine-ui .pc-player-panel{background:linear-gradient(145deg,#2c4035,#1e2d27);border:1px solid #536a54;border-radius:12px;padding:13px}
+#pc-engine-ui .pc-player-title,#pc-engine-ui .pc-inventory-label,#pc-engine-ui .pc-hotbar-label{color:#d7e5d1;letter-spacing:1px}
+
+
+/* 4.26.0 Arena Refresh — arcade page presentation */
+#miniScreen .subpage{padding-bottom:42px}.mini-hero{position:relative;display:flex;align-items:center;justify-content:space-between;gap:24px;min-height:230px;margin:18px 0 30px;padding:30px 34px;overflow:hidden;border:1px solid #b5d89b33;border-radius:22px;background:radial-gradient(circle at 78% 45%,#91c95b35,transparent 27%),linear-gradient(120deg,#1d382b,#111d20 72%);box-shadow:0 20px 55px #0005}.mini-hero-copy{position:relative;z-index:2;max-width:620px}.mini-hero h1{font-size:clamp(34px,5vw,58px);letter-spacing:-2px;margin:8px 0}.mini-hero p{max-width:560px;color:#c0d0c0;line-height:1.6;margin:8px 0 16px}.mini-hero-stats{display:flex;flex-wrap:wrap;gap:8px}.mini-hero-stats span,.mini-difficulty{padding:6px 9px;border:1px solid #c5e8a633;border-radius:999px;background:#d7f4c20d;color:#d7f4c2;font-size:9px;font-weight:900;letter-spacing:1px}.mini-hero>.back-button{position:absolute;right:18px;top:18px;z-index:3}.mini-hero-art{position:absolute;right:8%;top:10%;width:210px;height:190px;display:grid;place-items:center;transform:rotate(-12deg);opacity:.85}.mini-hero-art b{font-size:120px;color:#a8d875;text-shadow:0 18px 45px #6aa64c88}.mini-hero-art span,.mini-hero-art i,.mini-hero-art em{position:absolute;color:#f5d58a;font-size:34px}.mini-hero-art span{top:0;left:22px}.mini-hero-art i{right:4px;top:35px}.mini-hero-art em{left:18px;bottom:10px}.mini-section-head{display:flex;align-items:end;justify-content:space-between;gap:12px;margin:0 0 14px}.mini-section-head h2{margin:4px 0;font-size:25px}.mini-section-note{font-size:11px;color:var(--muted)}.mini-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:15px}.mini-card{min-height:220px;padding:20px;border-radius:17px;background:linear-gradient(145deg,#23372d,#15221e 78%);border-color:#ffffff20}.mini-card::before{content:"";position:absolute;inset:0 auto 0 0;width:4px;background:var(--card-accent,#9bd46d)}.mini-card-top{display:flex;align-items:center;justify-content:space-between;width:100%}.mini-card .big-icon{width:48px;height:48px;font-size:25px}.mini-card .mini-tag{margin-top:13px}.mini-card h3{font-size:22px;margin:7px 0}.mini-card p{font-size:13px;line-height:1.55;max-width:560px}.mini-card-foot{display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;margin-top:14px;padding-top:12px;border-top:1px solid #ffffff16}.mini-card-foot>span{font-size:10px;color:#b9cbb9}.mini-card .mini-play{margin:0;white-space:nowrap;font-size:10px;letter-spacing:.4px}.mini-parkour{--card-accent:#7dd8ed}.mini-bedwars{--card-accent:#f18a86}.mini-skyblock{--card-accent:#83d58e}.mini-oneblock{--card-accent:#a8bdf7}.mini-pvp{--card-accent:#f4a66f}.mini-spleef{--card-accent:#8ed8ed}.mini-hide{--card-accent:#c4a4ef}@media(max-width:700px){.mini-hero{min-height:250px;padding:24px 20px;align-items:flex-start}.mini-hero-art{right:-55px;top:70px;opacity:.28}.mini-hero>.back-button{right:12px;top:12px}.mini-hero h1{max-width:75%;font-size:38px}.mini-grid{grid-template-columns:1fr}.mini-section-head{align-items:flex-start;flex-direction:column}.mini-card-foot{align-items:flex-start;flex-direction:column}.mini-card .mini-play{width:100%}}
+
+
+/* BoxCraft 5.0.0 — compact configuration and mobile game HUD. */
+.seed-control-row { display:flex;align-items:center;gap:7px; }
+.seed-control-row > input { flex:1;min-width:0; }
+.seed-control-actions { display:flex;gap:5px;flex-shrink:0; }
+.seed-control-actions button { min-height:38px;padding:7px 10px !important;font-size:11px !important; }
+.seed-helper { font-size:11px;margin:6px 0 0;line-height:1.45; }
+@media(max-width:650px) {
+  #homeScreen .home-v2-main { gap:12px; }
+  #homeScreen .home-v2-hero { min-height:0;padding:20px 16px 18px; }
+  #homeScreen .home-v2-copy h1 { font-size:clamp(34px,10vw,50px);line-height:.98;letter-spacing:-2px; }
+  #homeScreen .home-v2-copy p { font-size:12px;line-height:1.5;max-width:100%; }
+  #homeScreen .home-v2-actions { gap:7px; }
+  #homeScreen .home-v2-actions button { min-height:42px;padding:0 12px;font-size:10px; }
+  #homeScreen .home-v2-side { padding:14px; }
+  #homeScreen .home-mode-card { min-height:58px;padding:9px 10px; }
+  .home-content-manager { padding:14px !important;margin-top:12px; }
+  .home-mod-panel,.home-pack-panel { padding:13px !important; }
+  .section-card { padding:15px !important; }
+  .field input,.field select,.field textarea,.world-room-select { min-height:40px;padding:8px 10px !important;font-size:13px !important; }
+  .seed-control-row { align-items:stretch; }
+  .seed-control-actions button { min-height:36px;padding:6px 8px !important;font-size:10px !important; }
+  #pc-hotbar { gap:2px !important;padding:4px !important;bottom:max(7px,env(safe-area-inset-bottom)) !important; }
+  #pc-hotbar .pc-slot { width:8.4vw !important;height:8.4vw !important;flex-basis:8.4vw !important;max-width:42px !important;max-height:42px !important; }
+  #pc-hotbar .pc-slot .pc-item-icon { width:72% !important;height:72% !important; }
+  #pc-hotbar .pc-slot.selected { transform:translateY(-4px) scale(1.025) !important; }
+  #pc-status { gap:3px !important;padding:5px 6px !important;font-size:9px !important; }
+  #pc-status .pc-health,#pc-status .pc-hunger { min-width:42px;padding:3px 5px;font-size:9px; }
+  .game-actions { gap:3px !important; }
+  .game-actions button { min-height:34px !important;padding:6px 7px !important;font-size:9px !important; }
+  .game-top .game-title { bottom:126px !important;font-size:9px !important;padding:6px 8px !important; }
+  #pc-message { bottom:72px !important;padding:6px 10px !important;font-size:10px !important; }
+}
+@media(max-width:390px) {
+  .seed-control-row { flex-wrap:wrap; }
+  .seed-control-row > input { flex-basis:100%; }
+  .seed-control-actions { width:100%; }
+  .seed-control-actions button { flex:1; }
+  #pc-hotbar .pc-slot { width:8.1vw !important;height:8.1vw !important;flex-basis:8.1vw !important; }
+}
+</style>
+ 
+<style>
+/* BoxCraft responsive polish: keep menus and game controls inside safe areas. */
+:root { --boxcraft-accent: #9cdb70; --boxcraft-accent-soft: #d3f4b4; }
+.screen:not(.game-screen) { padding-bottom: max(20px, env(safe-area-inset-bottom)); }
+.game-screen .game-actions { top:max(12px,env(safe-area-inset-top)) !important; right:max(12px,env(safe-area-inset-right)) !important; }
+#pc-hotbar { max-width:calc(100vw - 20px) !important; bottom:max(10px,env(safe-area-inset-bottom)) !important; }
+#gameScreen .pc-status { top:max(14px,env(safe-area-inset-top)) !important; }
+#pc-inventory {
+  padding:max(16px,env(safe-area-inset-top)) max(16px,env(safe-area-inset-right))
+    max(16px,env(safe-area-inset-bottom)) max(16px,env(safe-area-inset-left)) !important;
+}
+#pc-inventory {
+  max-height:calc(100dvh - 28px - env(safe-area-inset-top) - env(safe-area-inset-bottom)) !important;
+  overflow-y:auto !important; overscroll-behavior:contain;
+}
+@media(max-width:650px){
+  .wrap { width:min(100% - 24px,1160px); }
+  .topbar { gap:8px; }
+  .brand { min-width:0; }
+  .nav { gap:3px; }
+  .nav button { padding:8px 9px; font-size:11px; }
+  .game-actions { gap:5px !important; }
+  #pc-hotbar .pc-slot { width:min(10vw,46px) !important; height:min(10vw,46px) !important; flex-basis:min(10vw,46px) !important; }
+}
+@media(orientation:landscape) and (max-height:520px){
+  .screen:not(.game-screen) { min-height:100dvh; }
+  #pc-hotbar .pc-slot { width:38px !important; height:38px !important; flex-basis:38px !important; }
+  #gameScreen .pc-status { top:max(6px,env(safe-area-inset-top)) !important; }
+  #pc-inventory { margin-top:0 !important; }
+}
+
+/* BoxCraft 10.1.5 — live Java worlds browser */
+.minecraft-world-toolbar{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:18px 0 12px}
+.minecraft-world-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}
+.minecraft-world-card{display:flex;flex-direction:column;gap:12px;min-width:0;padding:17px;border:1px solid var(--border);border-radius:13px;background:linear-gradient(145deg,#17271e,#101a15)}
+.minecraft-world-card-head{display:flex;align-items:flex-start;justify-content:space-between;gap:10px}
+.minecraft-world-card h3{margin:0;font-size:17px;overflow-wrap:anywhere}
+.minecraft-world-online{display:inline-flex;align-items:center;gap:6px;white-space:nowrap;color:#a8e68e;font-size:10px;font-weight:900;letter-spacing:.7px}
+.minecraft-world-online:before{content:"";width:7px;height:7px;border-radius:50%;background:#a4e477;box-shadow:0 0 8px #a4e477}
+.minecraft-world-meta{display:flex;flex-wrap:wrap;gap:7px}
+.minecraft-world-meta span{padding:5px 8px;border:1px solid #ffffff15;border-radius:7px;background:#ffffff08;color:#c5d3c0;font-size:10px}
+.minecraft-world-player-names{min-height:18px;color:var(--muted);font-size:11px;line-height:1.55;overflow-wrap:anywhere}
+.minecraft-world-card .primary{width:100%;margin-top:auto}
+.minecraft-world-empty{grid-column:1/-1;padding:25px;border:1px dashed #ffffff2a;border-radius:12px;color:var(--muted);text-align:center;line-height:1.6}
+.minecraft-world-status{min-height:19px;margin:10px 0;color:var(--green2);font-size:12px}
+@media(max-width:700px){.minecraft-world-list{grid-template-columns:1fr}.minecraft-world-toolbar{align-items:stretch;flex-direction:column}.minecraft-world-toolbar button{width:100%}}
+
+/* BoxCraft 10.1.5 — third-party Java player page */
+.third-party-entry{display:flex;align-items:center;justify-content:space-between;gap:18px;margin-top:18px;padding:20px 22px;border:1px solid #6f9c573d;border-radius:14px;background:linear-gradient(115deg,#203a29,#17251e 75%)}
+.third-party-entry h2{margin:5px 0;font-size:21px}
+.third-party-entry p{margin:5px 0 0;color:var(--muted);font-size:12px;line-height:1.55}
+.third-party-entry .primary{flex-shrink:0}
+.third-party-hero{position:relative;display:flex;align-items:center;justify-content:space-between;gap:22px;overflow:hidden;margin:12px 0 20px;padding:28px 30px;border:1px solid #88b86b55;border-radius:17px;background:radial-gradient(circle at 82% 45%,#88c65b25,transparent 29%),linear-gradient(120deg,#263f2e,#14221b 74%)}
+.third-party-hero-copy{position:relative;z-index:1;max-width:620px}
+.third-party-hero h2{max-width:560px;margin:12px 0 8px;font-size:clamp(25px,4vw,39px);line-height:1.08;letter-spacing:-1.3px}
+.third-party-hero p{max-width:560px;margin:0;color:#c0d0bc;font-size:13px;line-height:1.65}
+.third-party-pill{display:inline-flex;align-items:center;gap:7px;padding:6px 9px;border:1px solid #a6db7d55;border-radius:999px;background:#a6db7d12;color:#d4f4bb;font-size:9px;font-weight:900;letter-spacing:1.2px}
+.third-party-pill span{width:7px;height:7px;border-radius:50%;background:#a4e477;box-shadow:0 0 9px #a4e477}
+.third-party-version{position:relative;z-index:1;display:grid;gap:5px;min-width:145px;padding:15px 17px;border:1px solid #ffffff24;border-radius:12px;background:#0c1712aa;text-align:left}
+.third-party-version small{color:#a7bc9d;font-size:9px;font-weight:800;letter-spacing:1.1px}
+.third-party-version strong{font-size:15px}
+.third-party-version b{color:var(--green2);font-size:24px}
+.third-party-version span{color:var(--muted);font-size:10px}
+.third-party-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.third-party-grid .section-card h2{margin:6px 0 9px;font-size:23px}
+.third-party-grid .section-card>p{font-size:12px;line-height:1.6}
+.third-party-label{display:block;margin:20px 0 8px;color:#c3d2be;font-size:11px;font-weight:800;letter-spacing:.7px}
+.third-party-address-row{display:flex;gap:8px}
+.third-party-address-row input{min-width:0;flex:1;padding:13px 12px;color:#f5fff0;background:#101b14;border:1px solid #61775a;border-radius:7px;font:600 14px ui-monospace,SFMono-Regular,Consolas,monospace}
+.third-party-address-row .primary{padding:10px 18px}
+.third-party-copy-status{min-height:17px;margin:9px 0 0;color:var(--green2);font-size:11px}
+.third-party-steps{display:grid;gap:13px;margin:17px 0 0;padding:0;list-style:none}
+.third-party-steps li{display:flex;align-items:flex-start;gap:11px}
+.third-party-steps li>span{display:grid;place-items:center;flex:0 0 25px;height:25px;border:1px solid #8fc86c55;border-radius:7px;background:#8fc86c18;color:var(--green2);font-size:11px;font-weight:900}
+.third-party-steps b,.third-party-steps small{display:block}
+.third-party-steps b{margin:1px 0 4px;font-size:12px}
+.third-party-steps small{color:var(--muted);font-size:11px;line-height:1.5}
+.third-party-limit-note{margin-top:17px;line-height:1.65}
+@media(max-width:700px){.third-party-entry{align-items:stretch;flex-direction:column}.third-party-entry .primary{width:100%}.third-party-hero{align-items:flex-start;flex-direction:column;padding:23px 20px}.third-party-version{width:100%;grid-template-columns:1fr auto;align-items:center}.third-party-version small{grid-column:1/-1}.third-party-version strong{grid-column:1}.third-party-version b{grid-column:2;grid-row:2}.third-party-version span{grid-column:1/-1}.third-party-grid{grid-template-columns:1fr}.third-party-address-row{align-items:stretch;flex-direction:column}.third-party-address-row .primary{width:100%}.page-heading:has(#backToMulti){align-items:flex-start;flex-direction:column}}
+</style>
+</head>
+
+<body data-theme="forest">
+
+<!-- ===================================================== -->
+<!-- HOME -->
+<!-- ===================================================== -->
+
+<section id="homeScreen" class="screen active"><div class="wrap home-v2">
+<header class="topbar"><div class="brand"><div class="logo"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div><div>BoxCraft<small>REALMS &amp; HORIZONS · 10.1.5</small></div></div><nav class="nav"><button id="navPlay">Play</button><button id="navMulti">Friends</button><button id="navMinecraftPlayers">Join Minecraft Players</button><button id="navMini">Minigames</button><button id="navSettings">Settings</button></nav></header>
+<main class="home-v2-main"><section class="home-v2-hero"><div class="home-v2-copy"><div class="eyebrow"><span class="home-live-dot"></span> WEBGPU SANDBOX · 10.1.5</div><h1>MAKE A WORLD<br><span>WORTH GETTING LOST IN.</span></h1><p>Explore a changing block world, build anything you can imagine, or bring friends into your adventure.</p><div class="home-v2-actions"><button class="primary" id="heroPlay">▶ PLAY SINGLEPLAYER</button><button class="panel-button" id="heroMulti">MULTIPLAYER</button><button class="panel-button" id="heroJoinMinecraftPlayers">JOIN MINECRAFT PLAYERS</button></div><button class="home-v2-mini-link" id="heroMini">Explore minigames <span>↗</span></button></div>
+<div class="home-v2-scene" aria-hidden="true"><div class="scene-sun"></div><div class="scene-cloud cloud-a"></div><div class="scene-cloud cloud-b"></div><div class="scene-mountain mountain-back"></div><div class="scene-mountain mountain-front"></div><div class="scene-island"><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="scene-water"></div><div class="scene-pixel-player"></div></div><div class="home-v2-stats"><span>01 <b>CREATE</b></span><span>02 <b>EXPLORE</b></span><span>03 <b>PLAY TOGETHER</b></span></div></section>
+<aside class="home-v2-side"><div class="home-v2-side-head"><span class="eyebrow">QUICK START</span><span class="home-ready"><i></i> READY</span></div><h2>Start playing</h2><p>Choose how you want to enter your world.</p><button class="home-mode-card" id="quickCreative"><span class="home-mode-icon">▦</span><span><b>Creative</b><small>Build without limits</small></span><strong>→</strong></button><button class="home-mode-card" id="quickSurvival"><span class="home-mode-icon">⚒</span><span><b>Survival</b><small>Gather, craft and survive</small></span><strong>→</strong></button><div class="home-v2-divider"></div><div class="home-v2-system"><span>RENDERER</span><b>Three.js · WebGPU</b></div><div class="home-v2-system"><span>WORLD SAVES</span><b>This device</b></div><div class="home-v2-system"><span>ONLINE PLAY</span><b>BoxCraft host</b></div></aside></main>
+<section class="home-content-manager">
+  <div class="home-content-heading">
+    <div><div class="eyebrow">PERSONALIZE YOUR WORLD</div><h2>Content loadout</h2><p>Choose optional gameplay mods and textures. These selections are applied before a new single-player world starts.</p></div>
+    <span class="home-local-pill"><i></i> LOCAL CONTENT</span>
+  </div>
+  <div class="home-content-grid">
+    <div class="home-mod-panel">
+      <div class="home-content-subhead"><strong>GAMEPLAY MODS</strong><small>API v3 · 3 included</small></div>
+      <label class="home-mod-toggle"><input id="homeModWildGarden" type="checkbox" checked><span class="home-mod-symbol">✿</span><span class="home-mod-copy"><b>Wild Garden</b><small>Meadow flowers, clover and woodland blooms</small></span><em>FLORA</em></label>
+      <label class="home-mod-toggle"><input id="homeModForestLife" type="checkbox" checked><span class="home-mod-symbol">♧</span><span class="home-mod-copy"><b>Forest Life</b><small>Glowcaps, moss sprouts and cave ferns</small></span><em>NATURE</em></label>
+      <label class="home-mod-toggle"><input id="homeModStoneworks" type="checkbox" checked><span class="home-mod-symbol">⬡</span><span class="home-mod-copy"><b>Stoneworks</b><small>Basalt, slate bricks and new recipes</small></span><em>BUILDING</em></label>
+    </div>
+    <div class="home-pack-panel">
+      <div class="home-content-subhead"><strong>RESOURCE PACK</strong><small>Changes block textures</small></div>
+      <label class="home-pack-label" for="homeTexturePack">Choose a texture style</label>
+      <select id="homeTexturePack" class="home-pack-select">
+        <option value="classic">Classic · original BoxCraft</option>
+        <option value="lush">Lush Worlds · green and earthy</option>
+        <option value="sunlit">Sunlit Realms · bright and warm</option>
+        <option value="deepstone">Deepstone · cool and atmospheric</option>
+        <option value="custom">Custom folder</option>
+      </select>
+      <div class="home-custom-pack">
+        <label for="homeCustomResourcePack">Import your own pack folder</label>
+        <input id="homeCustomResourcePack" type="file" webkitdirectory directory multiple accept="image/png,image/webp,image/svg+xml,application/json">
+        <button id="homeClearCustomPack" type="button" class="home-clear-pack">Clear custom selection</button>
+      </div>
+      <p class="home-content-status" id="homeContentStatus">3 mods enabled · Classic textures</p>
+    </div>
+  </div>
+  <div id="homeWasmManager" class="home-mod-panel" style="margin-top:16px;padding:18px;border:1px solid var(--border);border-radius:12px;background:var(--panel)">
+    <div class="home-content-subhead"><strong>RUST / WEBASSEMBLY MODS</strong><small>ABI v1–v3 · bounded worldgen</small></div>
+    <p class="muted" style="font-size:12px;line-height:1.55">Install a Rust mod by selecting its JSON manifest and compiled .wasm file. ABI v2 adds custom entities and deterministic structures with bounded engine-owned behaviours. Modules are checked in an isolated worker. Only install mods from people you trust.</p>
+    <div class="field"><label for="rustModManifestFile">MOD MANIFEST (.JSON)</label><input id="rustModManifestFile" type="file" accept=".json,application/json"></div>
+    <div class="field"><label for="rustModWasmFile">COMPILED RUST MODULE (.WASM)</label><input id="rustModWasmFile" type="file" accept=".wasm,application/wasm"></div>
+    <button id="rustModInstall" type="button" class="panel-button">Install Rust mod</button>
+    <p id="rustModStatus" class="muted" style="font-size:12px;margin:12px 0">Rust/Wasm runtime is ready to check installed mods.</p>
+    <div id="rustModList" style="display:grid;gap:8px"></div>
+  </div>
+</section>
+<section class="home-v2-features"><article><span>◈</span><div><b>One world, endless builds</b><small>Mine, place, craft and shape the landscape.</small></div></article><article><span>✦</span><div><b>Explore further</b><small>Discover forests, mountains, caves and more.</small></div></article><article><span>⌘</span><div><b>Bring your friends</b><small>Connect to a shared world or minigame.</small></div></article></section><footer>BOXCRAFT · BUILT FOR EXPLORATION</footer></div></section>
+
+<!-- ===================================================== -->
+<!-- WORLD SELECTION -->
+<!-- ===================================================== -->
+
+<section id="playScreen" class="screen">
+  <div class="wrap subpage">
+    <div class="page-heading">
+      <div>
+        <div class="eyebrow">Single player</div>
+        <h1>Your worlds</h1>
+        <p class="muted">Choose a saved adventure or start a fresh one.</p>
+      </div>
+      <button class="back-button" data-home>← Back</button>
+    </div>
+    <div class="world-library-toolbar">
+      <div>
+        <strong>World library</strong>
+        <span class="muted">Saved locally on this device</span>
+      </div>
+      <div class="world-lobby-actions">
+        <button class="panel-button" id="refreshSingleSaves" type="button">Refresh</button>
+        <button class="primary" id="createNewWorld" type="button">＋ Create new world</button>
+      </div>
+    </div>
+    <div id="savedWorldList" class="saved-world-list" aria-live="polite"></div>
+  </div>
+</section>
+
+<section id="createWorldScreen" class="screen">
+  <div class="wrap subpage">
+    <div class="page-heading">
+      <div>
+        <div class="eyebrow">New adventure</div>
+        <h1>Create a world</h1>
+        <p class="muted">Choose a name, seed, and way to play.</p>
+      </div>
+      <button class="back-button" id="backToWorlds" type="button">← Your worlds</button>
+    </div>
+    <div class="section-card">
+      <div class="field">
+        <label for="worldName">WORLD NAME</label>
+        <input id="worldName" maxlength="24"
+          value="My BoxCraft World"
+          placeholder="Name your world">
+      </div>
+
+      <div class="field">
+        <label for="worldSeed">WORLD SEED</label>
+        <div class="seed-control-row">
+          <input id="worldSeed" maxlength="40" value="12345" placeholder="Enter a number or text seed">
+          <div class="seed-control-actions">
+            <button class="panel-button" id="worldSeedRandom" type="button">Random</button>
+            <button class="panel-button" id="worldSeedCopy" type="button">Copy</button>
+          </div>
+        </div>
+        <p class="muted seed-helper">The same seed creates the same world. Text seeds are supported too.</p>
+      </div>
+
+      <div class="eyebrow" style="margin-top:27px">
+        Select a game mode
+      </div>
+
+      <div class="mode-grid">
+
+        <button class="mode-card selected" id="creativeCard"
+          data-mode="creative">
+          <div class="big-icon">🛠️</div>
+          <h3>Creative</h3>
+          <p>
+            Unlimited building blocks, free flight
+            and no survival damage.
+          </p>
+          <span class="mode-select">Selected</span>
+        </button>
+
+        <button class="mode-card" id="survivalCard"
+          data-mode="survival">
+          <div class="big-icon">🌲</div>
+          <h3>Survival</h3>
+          <p>
+            Gather resources, craft tools,
+            manage hunger and survive.
+          </p>
+          <span class="mode-select">Select mode</span>
+        </button>
+
+      </div>
+
+      <div class="note">
+        Each new world gets its own save slot, even when two worlds use the same seed.
+        Seeds control terrain; they do not overwrite another world.
+      </div>
+
+      <button class="primary wide-button" id="startWorld">
+        CREATE WORLD →
+      </button>
+    </div>
+  </div>
+</section>
+
+<!-- ===================================================== -->
+<!-- MULTIPLAYER -->
+<!-- ===================================================== -->
+
+<section id="multiScreen" class="screen">
+  <div class="wrap subpage">
+
+    <div class="page-heading">
+      <div>
+        <div class="eyebrow">Play together</div>
+        <h1>Multiplayer</h1>
+        <p class="muted">
+          Connect to a BoxCraft server and see other players.
+        </p>
+      </div>
+      <button class="back-button" data-home>← Back</button>
+    </div>
+
+    <div class="multiplayer-layout">
+
+      <div class="section-card">
+        <h3>Connection</h3>
+
+        <div class="field">
+          <label for="playerName">PLAYER NAME</label>
+          <input id="playerName" maxlength="10" placeholder="Your name">
+        </div>
+        <div class="field">
+          <label for="playerSkin">PLAYER STYLE</label>
+          <select id="playerSkin" class="world-room-select">
+            <option value="classic">Classic</option>
+            <option value="forest">Forest</option>
+            <option value="ember">Ember</option>
+            <option value="ocean">Ocean</option>
+            <option value="violet">Violet</option>
+            <option value="monochrome">Monochrome</option>
+          </select>
+          <p class="muted" style="font-size:11px;margin-top:6px">Choose a colour style for your multiplayer avatar.</p>
+        </div>
+
+        <div class="field">
+          <label for="serverAddress">SERVER ADDRESS</label>
+          <input id="serverAddress"
+            placeholder="192.168.4.1:80 (Pico 2 W)">
+        </div>
+
+        <button class="primary wide-button"
+          id="connectServer">Connect</button>
+
+        <p class="muted" id="multiStatus"
+          style="font-size:12px;margin-top:17px">
+          Not connected
+        </p>
+      </div>
+
+      <div class="section-card world-lobby-card">
+        <h3>World lobby</h3>
+        <p class="muted" style="font-size:12px">
+          Create a world and share its code, or join a friend's lobby. Everyone readies up,
+          then the host starts the world and all players enter together.
+        </p>
+        <div class="field">
+          <label for="worldRoomSavedSelect">HOST A SAVED WORLD</label>
+          <div class="world-lobby-actions">
+            <select id="worldRoomSavedSelect" class="world-room-select">
+              <option value="">Create a new multiplayer world…</option>
+            </select>
+            <button class="panel-button" id="refreshMultiSaves" type="button">Refresh</button>
+          </div>
+          <p class="muted" style="font-size:11px;margin-top:7px">Only the host needs the saved world. Its saved block changes are sent to the lobby for everyone.</p>
+        </div>
+        <div class="field">
+          <label for="worldRoomName">WORLD NAME</label>
+          <input id="worldRoomName" maxlength="24" value="My BoxCraft World" placeholder="Name your world">
+        </div>
+        <div class="field">
+          <label for="worldRoomSeed">WORLD SEED</label>
+          <div class="seed-control-row">
+            <input id="worldRoomSeed" maxlength="40" value="12345" placeholder="World seed">
+            <div class="seed-control-actions">
+              <button class="panel-button" id="worldRoomSeedRandom" type="button">Random</button>
+              <button class="panel-button" id="worldRoomSeedCopy" type="button">Copy</button>
+            </div>
+          </div>
+        </div>
+        <div class="field">
+          <label for="worldRoomMode">GAME MODE</label>
+          <select id="worldRoomMode" class="world-room-select">
+            <option value="survival">Survival</option>
+            <option value="creative">Creative</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="worldRoomCode">JOIN CODE</label>
+          <div class="world-lobby-actions">
+            <input id="worldRoomCode" maxlength="6" placeholder="ABC123" autocomplete="off" style="text-transform:uppercase;flex:1">
+            <button class="panel-button" id="copyWorldRoomCode" type="button" disabled>Copy code</button>
+          </div>
+        </div>
+        <div class="world-lobby-actions">
+          <button class="primary" id="createWorldRoom">Create lobby</button>
+          <button class="panel-button" id="joinWorldRoom">Join lobby</button>
+          <button class="panel-button" id="leaveWorldRoom" disabled>Leave lobby</button>
+        </div>
+        <div class="world-lobby-state">
+          <div class="world-lobby-state-head">
+            <strong id="worldRoomStatus">Not in a lobby</strong>
+            <span id="worldRoomReadyCount">0 / 8 ready</span>
+          </div>
+          <div id="worldRoomPlayerList" class="world-room-player-list">Connect, then create or join a lobby.</div>
+          <div class="world-lobby-actions world-lobby-launch">
+            <button class="panel-button" id="readyWorldRoom" disabled>Ready up</button>
+            <button class="primary" id="startWorldRoom" disabled>Start world</button>
+          </div>
+        </div>
+        <div class="note" style="margin-top:12px;font-size:12px">
+          The Windows host supports up to eight players. The separate Raspberry Pi Pico 2 W hardware host supports up to four players. Player positions, skins, building edits and day/night time are shared; inventories and mobs are not fully authoritative yet. Everyone enters automatically after the host starts.
+        </div>
+        <p class="muted" id="playerCount" style="font-size:11px;margin-top:14px">No players in a world yet.</p>
+        <canvas id="networkBoard" width="480" height="380" style="display:none"></canvas>
+      </div>
+
+    </div>
+
+
+    <section class="third-party-entry" aria-labelledby="thirdPartyEntryTitle">
+      <div class="third-party-entry-copy">
+        <div class="eyebrow">OTHER GAME CLIENTS</div>
+        <h2 id="thirdPartyEntryTitle">Invite players from Minecraft Java</h2>
+        <p>Let compatible third-party Java Edition players connect to your BoxCraft world.</p>
+      </div>
+      <button class="primary" id="openThirdParty" type="button">Join third-party players →</button>
+    </section>
+
+    <div class="note" style="margin-top:18px">
+      Multiplayer requires a BoxCraft host with the WebSocket endpoint at <code>/ws</code>.
+      Players on the same Wi-Fi network can connect, join the same lobby code, ready up and enter together.
+    </div>
+
+  </div>
+</section>
+
+
+<!-- ===================================================== -->
+<!-- THIRD-PARTY PLAYERS -->
+<!-- ===================================================== -->
+
+<section id="thirdPartyScreen" class="screen">
+  <div class="wrap subpage">
+    <div class="page-heading">
+      <div>
+        <div class="eyebrow">CROSS-CLIENT MULTIPLAYER</div>
+        <h1>Join third-party players</h1>
+        <p class="muted">Connect a compatible Minecraft Java Edition client to the BoxCraft host.</p>
+      </div>
+      <button class="back-button" id="backToMulti" type="button">← Back to multiplayer</button>
+    </div>
+
+    <section class="third-party-hero">
+      <div class="third-party-hero-mark" aria-hidden="true">⬡</div>
+      <div class="third-party-hero-copy">
+        <div class="third-party-pill"><span></span> JAVA PREVIEW</div>
+        <h2>Bring Java players into your BoxCraft world.</h2>
+        <p>Keep the BoxCraft browser host running, then share the address below with players using the supported Java client.</p>
+      </div>
+      <div class="third-party-version">
+        <small>SUPPORTED CLIENT</small>
+        <strong>Java Edition</strong>
+        <b>1.20.1</b>
+        <span>Protocol 763</span>
+      </div>
+    </section>
+
+    <div class="third-party-grid">
+      <section class="section-card third-party-address-card">
+        <div class="eyebrow">SERVER DETAILS</div>
+        <h2>Server address</h2>
+        <p class="muted">Share this address with the Java player. It uses the website host as a starting point; change it if players need a different reachable IP or domain.</p>
+        <label class="third-party-label" for="thirdPartyAddress">MINECRAFT SERVER ADDRESS</label>
+        <div class="third-party-address-row">
+          <input id="thirdPartyAddress" type="text" inputmode="url" autocomplete="off" spellcheck="false" placeholder="192.168.4.1:25565">
+          <button class="primary" id="copyThirdPartyAddress" type="button">Copy</button>
+        </div>
+        <p id="thirdPartyCopyStatus" class="third-party-copy-status" role="status" aria-live="polite">Port 25565 · TCP</p>
+      </section>
+
+      <section class="section-card third-party-steps-card">
+        <div class="eyebrow">HOW TO CONNECT</div>
+        <h2>For the Java player</h2>
+        <ol class="third-party-steps">
+          <li><span>1</span><div><b>Start BoxCraft</b><small>Create or join a browser world as host. Keep that browser tab open.</small></div></li>
+          <li><span>2</span><div><b>Open Minecraft Java 1.20.1</b><small>Choose Multiplayer, then Add Server.</small></div></li>
+          <li><span>3</span><div><b>Paste the address</b><small>Enter the server address shown on this page and save it.</small></div></li>
+          <li><span>4</span><div><b>Join the server</b><small>The Pico host must be online and have the nearby terrain synced.</small></div></li>
+        </ol>
+      </section>
+    </div>
+
+    <div class="note third-party-limit-note">
+      <strong>Preview compatibility:</strong> this connection path currently targets Minecraft Java 1.20.1 only. It is an early shared-world preview, not a complete vanilla Minecraft server. Players must be able to reach the Pico host on TCP port 25565. Bedrock Edition and other Java versions are not supported by this preview.
+    </div>
+  </div>
+</section>
+
+<!-- ===================================================== -->
+<!-- JOIN MINECRAFT PLAYERS -->
+<!-- ===================================================== -->
+
+<section id="minecraftPlayersScreen" class="screen">
+  <div class="wrap subpage">
+    <div class="page-heading">
+      <div>
+        <div class="eyebrow">CROSS-CLIENT WORLD BROWSER</div>
+        <h1>Join Minecraft Players</h1>
+        <p class="muted">Find active BoxCraft worlds where Minecraft Java players are already playing, then join the same world from your browser.</p>
+      </div>
+      <button class="back-button" id="backFromMinecraftPlayers" type="button">← Back</button>
+    </div>
+
+    <section class="section-card" style="margin-bottom:16px">
+      <div class="minecraft-world-toolbar">
+        <div>
+          <div class="eyebrow">LIVE BOXCRAFT WORLDS</div>
+          <h2 style="margin:5px 0 0">Worlds with Java players online</h2>
+        </div>
+        <button class="primary" id="refreshMinecraftWorlds" type="button">↻ Refresh worlds</button>
+      </div>
+      <p class="muted" style="font-size:12px;line-height:1.55">This list shows running worlds on the BoxCraft server you are connected to. A world appears when at least one Minecraft Java player is connected to it.</p>
+      <p id="minecraftWorldsStatus" class="minecraft-world-status" role="status" aria-live="polite">Connect to BoxCraft to find active worlds.</p>
+      <div id="minecraftWorldList" class="minecraft-world-list">
+        <div class="minecraft-world-empty">No worlds loaded yet. Connect to your BoxCraft server and refresh the list.</div>
+      </div>
+    </section>
+
+    <div class="note" style="line-height:1.65">
+      <strong>How this works:</strong> choose a world to join the same BoxCraft world as its connected Java players. You do not need to create a lobby or become the host. This directory only finds worlds on this BoxCraft server; it cannot search for or join unrelated public Minecraft servers.
+    </div>
+    <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:14px">
+      <button class="panel-button" id="minecraftPlayersConnectionSettings" type="button">Connection settings</button>
+    </div>
+  </div>
+</section>
+
+<!-- ===================================================== -->
+<!-- MINI GAMES -->
+<!-- ===================================================== -->
+
+<section id="miniScreen" class="screen">
+  <div class="wrap subpage">
+
+    <div class="mini-hero">
+      <div class="mini-hero-copy">
+        <div class="eyebrow">BOXCRAFT ARCADE · 7 GAME MODES</div>
+        <h1>Choose your challenge.</h1>
+        <p>Race above the clouds, defend your bed, build a sky island or outlast the arena. Every mode starts in its own world.</p>
+        <div class="mini-hero-stats"><span>7 MODES</span><span>VOID ARENAS</span><span>SOLO + ONLINE</span></div>
+      </div>
+      <div class="mini-hero-art" aria-hidden="true"><span>✦</span><b>▰</b><i>◆</i><em>✧</em></div>
+      <button class="back-button" data-home>← Back</button>
+    </div>
+    <div class="mini-section-head"><div><div class="eyebrow">THE ARCADE</div><h2>Pick a game</h2></div><span class="mini-section-note">Select a mode to prepare a lobby</span></div>
+    <div class="mini-grid">
+      <article class="mini-card mini-parkour"><div class="mini-card-top"><div class="big-icon">🏃</div><span class="mini-difficulty">TIME TRIAL</span></div><div class="mini-tag">MOVEMENT · CHECKPOINTS</div><h3>Parkour Run</h3><p>Master six rotating sky courses. Chain jumps, hit checkpoints and chase your best finish time.</p><div class="mini-card-foot"><span>Solo or room match</span><button class="mini-play" data-minigame="parkour">SELECT COURSE ↗</button></div></article>
+      <article class="mini-card mini-bedwars"><div class="mini-card-top"><div class="big-icon">🛏️</div><span class="mini-difficulty">TEAM STRATEGY</span></div><div class="mini-tag">BUILD · DEFEND · ATTACK</div><h3>Bedwars</h3><p>Protect your bed, gather iron and gold, shop for gear and bridge to the rival base and emerald island.</p><div class="mini-card-foot"><span>2 teams · up to 8</span><button class="mini-play" data-minigame="bedwars">SELECT MATCH ↗</button></div></article>
+      <article class="mini-card mini-skyblock"><div class="mini-card-top"><div class="big-icon">🏝️</div><span class="mini-difficulty">SANDBOX</span></div><div class="mini-tag">GROW YOUR ISLAND</div><h3>Skyblock</h3><p>Start with a tiny island and a tree. Expand over the void, gather resources and build your own safe haven.</p><div class="mini-card-foot"><span>Open-ended survival</span><button class="mini-play" data-minigame="skyblock">START ISLAND ↗</button></div></article>
+      <article class="mini-card mini-oneblock"><div class="mini-card-top"><div class="big-icon">🧊</div><span class="mini-difficulty">PROGRESSION</span></div><div class="mini-tag">BREAK · REBUILD · ADVANCE</div><h3>Oneblock</h3><p>Mine the regenerating centre block. Each phase raises the target: 100 breaks, then 200, then 300 and onward.</p><div class="mini-card-foot"><span>Endless phases</span><button class="mini-play" data-minigame="oneblock">START RUN ↗</button></div></article>
+      <article class="mini-card mini-pvp"><div class="mini-card-top"><div class="big-icon">⚔️</div><span class="mini-difficulty">COMBAT</span></div><div class="mini-tag">FREE-FOR-ALL</div><h3>PvP Arena</h3><p>Enter a floating combat arena, fight for eliminations and return to your starting pad after each round.</p><div class="mini-card-foot"><span>Player combat</span><button class="mini-play" data-minigame="pvp">ENTER ARENA ↗</button></div></article>
+      <article class="mini-card mini-spleef"><div class="mini-card-top"><div class="big-icon">❄️</div><span class="mini-difficulty">LAST STANDING</span></div><div class="mini-tag">BREAK THE FLOOR</div><h3>Spleef</h3><p>Use your shovel to open gaps under your rivals. Keep moving, avoid the holes and stay above the void.</p><div class="mini-card-foot"><span>Elimination round</span><button class="mini-play" data-minigame="spleef">JOIN ROUND ↗</button></div></article>
+      <article class="mini-card mini-hide"><div class="mini-card-top"><div class="big-icon">🕵️</div><span class="mini-difficulty">HIDE OR SEEK</span></div><div class="mini-tag">VILLAGE · TAG · SURVIVE</div><h3>Hide &amp; Seek</h3><p>Blend into a compact block-built village. Hiders get a head start before the seeker begins the search.</p><div class="mini-card-foot"><span>Round-based roles</span><button class="mini-play" data-minigame="hide_seek">ENTER VILLAGE ↗</button></div></article>
+    </div>
+    <div class="section-card" id="miniLobbyPanel" style="margin-top:20px">
+      <h3>Online minigame lobby</h3>
+      <p class="muted" style="font-size:12px">Connect to the BoxCraft Wi-Fi, then create a room or join a friend's six-character code.</p>
+      <div class="field"><label for="miniRoomCode">GAME CODE</label><div class="world-lobby-actions"><input id="miniRoomCode" maxlength="6" placeholder="ABC123" autocomplete="off" style="text-transform:uppercase;flex:1"><button class="panel-button" id="copyMiniRoomCode" type="button" disabled>Copy code</button></div></div>
+      <div style="display:flex;gap:10px;flex-wrap:wrap">
+        <button class="primary" id="createMiniRoom">Create room</button>
+        <button class="panel-button" id="joinMiniRoom">Join code</button>
+        <button class="panel-button" id="readyMiniRoom" disabled>Ready up</button>
+        <button class="panel-button" id="startMiniRoom" disabled>Start match</button>
+      </div>
+      <p id="miniLobbyStatus" class="muted" style="font-size:12px;margin:14px 0 4px">Not in a lobby. Select a minigame above first.</p>
+      <div id="miniLobbyPlayers" class="muted" style="font-size:12px"></div>
+    </div>
+    <p class="note" style="margin-top:18px">Every minigame uses a true empty-void world. Bedwars includes resource shops, team beds, generators, bridging and player combat. PvP is a free-for-all arena with sword hits and respawns. Normal multiplayer still has separate limits from minigame combat.</p>
+  </div>
+</section>
+
+<!-- ===================================================== -->
+<!-- SETTINGS -->
+<!-- ===================================================== -->
+
+<section id="settingsScreen" class="screen">
+  <div class="wrap subpage">
+
+    <div class="page-heading">
+      <div>
+        <div class="eyebrow">Preferences</div>
+        <h1>Settings</h1>
+        <p class="muted">Tune graphics, camera, HUD and controls for your device.</p>
+      </div>
+      <button class="back-button" data-home>← Back</button>
+    </div>
+
+    <div class="settings-list">
+
+      <div class="setting">
+        <div>
+          <strong>Input controls</strong>
+          <small>Choose PC keyboard and mouse, touchscreen buttons, or let BoxCraft detect your device automatically.</small>
+        </div>
+        <select id="inputMode">
+          <option value="auto" selected>Auto detect</option>
+          <option value="pc">PC · Keyboard + mouse</option>
+          <option value="touchscreen">Touchscreen · On-screen controls</option>
+        </select>
+      </div>
+
+      <div class="setting">
+        <div>
+          <strong>Sprint behavior</strong>
+          <small>Toggle sprint with one press, or keep the key/button held to sprint.</small>
+        </div>
+        <select id="sprintMode">
+          <option value="toggle" selected>Toggle sprint</option>
+          <option value="hold">Hold to sprint</option>
+        </select>
+      </div>
+
+      <div class="setting" id="graphicsApiSetting">
+        <div>
+          <strong>Graphics renderer</strong>
+          <small>Three.js r187 WebGPU is the only graphics backend. Compatibility fallback is disabled.</small>
+        </div>
+        <span id="graphicsRendererLabel" style="display:inline-flex;align-items:center;padding:7px 10px;border-radius:999px;background:#83c95722;border:1px solid #83c95766;color:#b8ee91;font-size:12px;font-weight:800;white-space:nowrap">WebGPU · Strict</span>
+      </div>
+      <div class="setting" id="graphicsSupportRow">
+        <div>
+          <strong>Device graphics support</strong>
+          <small id="graphicsStatus" role="status">Checking WebGPU support and device limits…</small>
+        </div>
+        <button class="panel-button" id="refreshGraphicsInfo" type="button">Scan device</button>
+      </div>
+
+      <div class="setting">
+        <div>
+          <strong>Colour theme</strong>
+          <small>Change the appearance of the menus.</small>
+        </div>
+        <select id="themeSelect">
+          <option value="forest">Forest</option>
+          <option value="midnight">Midnight</option>
+          <option value="sunset">Sunset</option>
+        </select>
+      </div>
+
+      <div class="setting">
+        <div>
+          <strong>Show performance information</strong>
+          <small>Show FPS and player coordinates.</small>
+        </div>
+        <input type="checkbox" id="showPerformance" checked>
+      </div>
+
+      <div class="setting">
+        <div>
+          <strong>Reduced animations</strong>
+          <small>Disable most menu animations.</small>
+        </div>
+        <input type="checkbox" id="reducedMotion">
+      </div>
+
+      <div class="setting">
+        <div>
+          <strong>HUD size</strong>
+          <small>Adjust the in-game hotbar size.</small>
+        </div>
+        <input type="range" id="hudScale" min="80" max="120" value="100">
+      </div>
+
+      <div class="setting">
+        <div>
+          <strong>Status HUD position</strong>
+          <small>Choose a preset, then drag the status HUD anywhere on screen.</small>
+        </div>
+        <select id="hudPosition">
+          <option value="top-left">Top left</option>
+          <option value="top-center">Top centre</option>
+          <option value="top-right" selected>Top right</option>
+          <option value="center-left">Middle left</option>
+          <option value="center-right">Middle right</option>
+          <option value="bottom-left">Bottom left</option>
+          <option value="bottom-center">Bottom centre</option>
+          <option value="bottom-right">Bottom right</option>
+        </select>
+      </div>
+
+      <div class="setting">
+        <div>
+          <strong>Render distance</strong>
+          <small>Desktop default is 16 chunks. Lower this if your GPU or system memory struggles.</small>
+        </div>
+        <select id="renderDistance">
+          <option value="1">Tiny · 1 chunk</option>
+          <option value="2">Low · 2 chunks</option>
+          <option value="3">Balanced · 3 chunks</option>
+          <option value="4" selected>High · 4 chunks (default)</option>
+          <option value="5">Very high · 5 chunks</option>
+          <option value="6">Extreme · 6 chunks (heavy)</option>
+          <option value="7">Ultra · 7 chunks (very heavy)</option>
+          <option value="8">Very high · 8 chunks</option>
+          <option value="10">Ultra · 10 chunks</option>
+          <option value="12">Extreme · 12 chunks</option>
+          <option value="14">Very extreme · 14 chunks</option>
+          <option value="16">Maximum · 16 chunks (very heavy)</option>
+        </select>
+      </div>
+
+      <div class="setting">
+        <div>
+          <strong>World brightness</strong>
+          <small>Adaptive lighting follows the day/night cycle while keeping highlights controlled.</small>
+        </div>
+        <select id="brightnessMode">
+          <option value="adaptive" selected>Adaptive · natural</option>
+          <option value="balanced">Balanced</option>
+          <option value="darker">Darker</option>
+        </select>
+      </div>
+
+      <div class="setting">
+        <div>
+          <strong>World colour profile</strong>
+          <small>Natural keeps block colours realistic without excessive saturation.</small>
+        </div>
+        <select id="colorProfile">
+          <option value="natural" selected>Natural</option>
+          <option value="muted">Muted</option>
+          <option value="vibrant">Vibrant</option>
+        </select>
+      </div>
+
+      <div class="setting">
+        <div>
+          <strong>Fog style</strong>
+          <small>Atmospheric distance fog blends the horizon into the current sky colour.</small>
+        </div>
+        <select id="fogMode">
+          <option value="off">Off</option>
+          <option value="light">Light mist</option>
+          <option value="balanced" selected>Atmospheric</option>
+          <option value="dense">Dense fog</option>
+        </select>
+      </div>
+
+      <div class="setting">
+        <div>
+          <strong>Block texture style</strong>
+          <small>Pixel-perfect filtering keeps 16×16 block textures sharp instead of blurring them.</small>
+        </div>
+        <select id="textureFilter">
+          <option value="pixel" selected>Pixel-perfect · recommended</option>
+        </select>
+      </div>
+
+      <div class="setting">
+        <div>
+          <strong>Resource pack</strong>
+          <small>Load a BoxCraft resource-pack folder with manifest.json and 16×16 PNG or WebP block textures. Apply it while a world is running.</small>
+        </div>
+        <input type="file" id="resourcePackInput" webkitdirectory directory multiple accept="image/png,image/webp,image/svg+xml,application/json">
+      </div>
+
+      <div class="setting">
+        <div>
+          <strong>Animated water shader</strong>
+          <small>Subtle surface ripples. Disable for a little more phone performance.</small>
+        </div>
+        <input type="checkbox" id="shaderWaterWaves" checked>
+      </div>
+      <div class="setting">
+        <div>
+          <strong>Water shimmer shader</strong>
+          <small>Add a gentle moving highlight to water.</small>
+        </div>
+        <input type="checkbox" id="shaderWaterShimmer" checked>
+      </div>
+      <div class="setting">
+        <div>
+          <strong>Colour grading shader</strong>
+          <small>Apply a small contrast and colour-profile adjustment to terrain.</small>
+        </div>
+        <input type="checkbox" id="shaderColorGrading" checked>
+      </div>
+      <div class="setting">
+        <div>
+          <strong>Warm daylight shader</strong>
+          <small>Add a subtle warm tint during daytime.</small>
+        </div>
+        <input type="checkbox" id="shaderWarmLighting" checked>
+      </div>
+      <div class="setting">
+        <div>
+          <strong>Terrain dithering shader</strong>
+          <small>Very subtle pixel-level dithering to soften colour banding.</small>
+        </div>
+        <input type="checkbox" id="shaderTerrainDither" checked>
+      </div>
+      <div class="setting">
+        <div>
+          <strong>Water tint shader</strong>
+          <small>Add a cool blue-green tint to water surfaces.</small>
+        </div>
+        <input type="checkbox" id="shaderWaterTint" checked>
+      </div>
+
+      <div class="setting">
+        <div>
+          <strong>Render resolution</strong>
+          <small>Lower it to improve FPS on phones; raise it for a sharper image.</small>
+        </div>
+        <input type="range" id="renderScale" min="65" max="115" step="5" value="100">
+      </div>
+
+      <div class="setting">
+        <div>
+          <strong>Field of view</strong>
+          <small>Widen or narrow the camera view.</small>
+        </div>
+        <input type="range" id="fieldOfView" min="60" max="100" value="70">
+      </div>
+
+      <div class="setting">
+        <div>
+          <strong>Look sensitivity</strong>
+          <small>Mouse and touchscreen camera sensitivity.</small>
+        </div>
+        <input type="range" id="lookSensitivity" min="1" max="12" value="4">
+      </div>
+
+      <div class="setting">
+        <div>
+          <strong>Master volume</strong>
+          <small>Overall game loudness across all sound effects, ambience, and music.</small>
+        </div>
+        <input type="range" id="masterVolume" min="0" max="100" step="5" value="90">
+      </div>
+
+      <div class="setting">
+        <div>
+          <strong>Sound effects</strong>
+          <small>Footsteps, mining, block placing, combat, explosions, and creature voices.</small>
+        </div>
+        <input type="range" id="sfxVolume" min="0" max="100" step="5" value="100">
+      </div>
+
+      <div class="setting">
+        <div>
+          <strong>World ambience</strong>
+          <small>Rain, thunder, wind, flowing water, fire crackle, and cave echoes.</small>
+        </div>
+        <input type="range" id="ambienceVolume" min="0" max="100" step="5" value="80">
+      </div>
+
+      <div class="setting">
+        <div>
+          <strong>Ambient music</strong>
+          <small>Soft generative piano and warm atmospheric chords as you explore.</small>
+        </div>
+        <input type="range" id="musicVolume" min="0" max="100" step="5" value="55">
+      </div>
+
+    </div>
+
+    <div class="section-card controls-help" style="margin-top:18px">
+      <h3>Controls</h3>
+      <p><b>PC mode:</b> WASD move · Mouse look · Space jump · <b>Q sprint</b> (toggle or hold, set above) · Shift sneak · F flight in Creative · F5 camera · E inventory · V or Right-Click interact · Z spyglass · M minimap · X drop item · Shift+X drop stack · 1–9 hotbar.</p>
+      <p><b>Touchscreen mode:</b> Left joystick move · Drag the open screen area to look · Jump, Sprint, Mine, Place, Sneak and Bag buttons. Sprint follows the Toggle/Hold setting above. Multitouch is supported.</p>
+      <p><b>Auto detect:</b> Shows touchscreen controls when the device reports touch support. You can change modes while the game is paused.</p>
+      <p class="muted">BoxCraft uses Three.js r187 with the strict WebGPU backend and native NodeMaterials; no alternate graphics backend is started. Graphics run on each player's device, not on the BoxCraft host server. Render distance is measured in 16×16 chunks and defaults to sixteen chunks. Higher settings can lower FPS and increase browser memory use, especially on phones.</p>
+    </div>
+
+    <button class="panel-button" id="resetSettings"
+      style="margin-top:18px">Reset settings</button>
+
+  </div>
+</section>
+
+<!-- ===================================================== -->
+<!-- GAME -->
+<!-- ===================================================== -->
+
+<section id="gameScreen" class="screen game-screen">
+
+  <canvas id="gv"></canvas>
+
+  <div id="worldLoading" class="world-loading" role="status" aria-live="polite" aria-label="Loading BoxCraft world">
+    <div class="world-loading-panel">
+      <div class="world-loading-mark" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
+      <div class="world-loading-kicker">BoxCraft · Realms &amp; Horizons</div>
+      <h2 id="worldLoadingTitle">Preparing your world</h2>
+      <p id="worldLoadingDetail" class="world-loading-detail">Starting game systems…</p>
+      <div class="world-loading-track" aria-hidden="true"><div id="worldLoadingFill" class="world-loading-fill"></div></div>
+      <div id="worldLoadingStep" class="world-loading-step">Stage 1 of 4</div>
+      <p class="world-loading-note">Nearby terrain is prepared first. More chunks continue loading as you explore.</p>
+    </div>
+  </div>
+
+  <div class="game-top">
+
+    <div class="game-title">
+      <span id="gameWorldSeed" class="game-seed-label" aria-label="World seed">#12345</span>
+      <span id="gameWorldName">BoxCraft World</span>
+      <span style="color:var(--green2)"> · </span>
+      <span id="gameModeName">CREATIVE</span>
+    </div>
+
+    <div class="game-actions">
+      <button id="inventoryButton">▦ Items</button>
+      <button id="cameraButton" title="Switch camera view">◉ View</button>
+      <button id="debugButton" title="Toggle developer diagnostics">F3</button>
+      <button id="saveButton">↓ Save</button>
+      <button id="pauseButton">Ⅱ Pause</button>
+    </div>
+
+  </div>
+
+  <div id="pcHitMarker" aria-hidden="true">＋</div>
+  <div class="game-hint" id="gameHint">
+    WASD Move · Mouse Look · F5 Camera · E Inventory · Z Spyglass · M Map · X Drop · F Fly
+  </div>
+  <div id="miniObjective" hidden>
+    <strong id="miniObjectiveTitle">MINIGAME</strong>
+    <span id="miniObjectiveText"></span>
+  </div>
+  <button id="bedwarsShopButton" class="bedwars-shop-button" type="button" hidden>🛒 Shop <kbd>B</kbd></button>
+  <div id="bedwarsShopModal" class="bedwars-shop-modal" hidden>
+    <div class="bedwars-shop-backdrop"></div>
+    <section class="bedwars-shop-panel" role="dialog" aria-modal="true" aria-labelledby="bedwarsShopTitle">
+      <header class="bedwars-shop-header">
+        <div><div class="eyebrow">BEDWARS BASE SHOP</div><h2 id="bedwarsShopTitle">Team Supply Store</h2><p id="bedwarsShopBalances">Iron 0 · Gold 0 · Emeralds 0</p></div>
+        <button id="bedwarsShopClose" type="button" aria-label="Close shop">×</button>
+      </header>
+      <div id="bedwarsShopItems" class="bedwars-shop-items"></div>
+      <p class="bedwars-shop-footnote">Generators award iron and gold near your base, and emeralds near the centre island. Purchases go into your inventory.</p>
+    </section>
+  </div>
+
+  <div class="pause-overlay" id="pauseOverlay">
+    <div class="pause-panel">
+      <div class="eyebrow">BOXCRAFT · REALMS &amp; HORIZONS</div>
+      <h2>Game paused</h2>
+      <p>
+        Take a break. Your world remains saved
+        on this device.
+      </p>
+
+      <button class="primary" id="resumeButton">
+        Resume game
+      </button>
+
+      <button class="panel-button" id="pauseSave">
+        Save world
+      </button>
+
+      <button class="panel-button" id="pauseSettings">Settings</button>
+
+      <button class="panel-button" id="exitButton">
+        Save & return to menu
+      </button>
+    </div>
+  </div>
+
+</section>
+
+<div id="appToast"></div>
+
+<!-- The gameplay engine coordinates world simulation and dynamically loads the Three.js WebGPU renderer. -->
+<script src="engine.js?v=10.1.6-world-library"></script>
+<script src="mod-runtime.js?v=10.1.6-world-library"></script>
+<script src="qa-bot.js?v=10.1.6-world-library"></script>
+<script src="app.js?v=10.1.6-world-library"></script>
+</body>
+</html>

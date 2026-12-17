@@ -1,0 +1,3 @@
+window.PicoCraftModRuntime = {
+  loadEnabled: async () => []
+};

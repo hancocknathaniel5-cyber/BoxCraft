@@ -1,0 +1,4 @@
+window.PicoCraftQA = {
+  attach: () => {},
+  detach: () => {}
+};

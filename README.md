@@ -1,2 +1,24 @@
-# BoxCraft
-BoxCraft voxel game and Pico server
+# BoxCraft 10.1.6
+
+BoxCraft is a browser-based voxel game with a MicroPython server for Pico W-class
+devices and an optional Node.js bridge for Java-protocol clients.
+
+## Source layout
+
+- `index.html`, `app.js`, and `engine.js` provide the game interface and gameplay.
+- `renderer-webgpu.js` contains the WebGPU renderer.
+- `main.py` is the Pico server for Wi-Fi, rooms, saves, and the Java preview.
+- `gateway.js` and `protocol-bridge.js` are Java-protocol bridge entry points.
+- `mod-worker.js` and `shader-mod-runtime.js` support mod runtimes.
+
+The browser client expects sibling `three/`, `mods/`, and `resource-packs/`
+assets. Those directories, along with the desktop `win.py` launcher referenced
+by the client, were not included in the initial source attachments. Add them
+before treating this repository as a complete runnable distribution.
+
+The `gateway.js` bridge requires Node.js and the `ws` dependency in
+`package.json`.
+
+When the Pico starts its access point without a configured password, it creates
+a fresh password for that boot and prints it to the device console. Do not commit
+personal Wi-Fi credentials or other secrets.
