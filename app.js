@@ -21,6 +21,7 @@ function isLowEndDevice() {
 
 let currentScreen = "homeScreen";
 let selectedMode = "creative";
+let homeWorldMood = "forest";
 let picoGame = null;
 let worldEngineReady = false;
 let worldName = "My BoxCraft World";
@@ -38,6 +39,7 @@ let pendingMatchBlockEdits = [];
 // SAVED WORLD LIBRARY (device-local)
 // =====================================================
 const SAVED_WORLD_INDEX_KEY = "picocraft_saved_world_index_v1";
+let homeContinueWorldId = "";
 function readSavedWorlds() {
   const found = new Map();
   const addWorld = world => {
@@ -95,6 +97,7 @@ function fillSavedWorldSelect(select, selectedValue="") {
 function refreshSavedWorldLists() {
   fillSavedWorldSelect($("worldRoomSavedSelect"), $("worldRoomSavedSelect")?.value || "");
   renderSavedWorldLibrary();
+  renderHomeContinueWorld();
 }
 function findSavedWorld(id) { return readSavedWorlds().find(w=>String(w.id)===String(id)) || null; }
 function readSavedWorldData(world) {
@@ -146,6 +149,26 @@ function renderSavedWorldLibrary() {
     card.append(details, load);
     list.appendChild(card);
   }
+}
+function renderHomeContinueWorld() {
+  const button = $("homeContinueWorld");
+  const name = $("homeContinueWorldName");
+  const metadata = $("homeContinueWorldMeta");
+  if (!button || !name || !metadata) return;
+
+  const worlds = readSavedWorlds();
+  const latest = worlds[0];
+  const worldCount = $("homeWorldCount");
+  const latestWorld = $("homeLatestWorld");
+  if (worldCount) worldCount.textContent = String(worlds.length);
+  if (latestWorld) latestWorld.textContent = latest ? latest.name : "No save yet";
+  homeContinueWorldId = latest ? latest.id : "";
+  button.hidden = !latest;
+  if (!latest) return;
+
+  name.textContent = latest.name;
+  metadata.textContent = latest.mode.toUpperCase() + " · Seed " + String(latest.seedDisplay || latest.seed);
+  button.setAttribute("aria-label", "Continue " + latest.name + ", " + latest.mode + " world");
 }
 $("createNewWorld").addEventListener("click", () => {
   $("worldName").value = "My BoxCraft World";
@@ -247,9 +270,7 @@ document.querySelectorAll("[data-home]").forEach(button => {
 $("navPlay").addEventListener("click", () => openMenu("playScreen"));
 $("heroPlay").addEventListener("click", () => openMenu("playScreen"));
 $("navMulti").addEventListener("click", () => openMenu("multiScreen"));
-$("heroMulti").addEventListener("click", () => openMenu("multiScreen"));
 $("navMinecraftPlayers").addEventListener("click", openMinecraftPlayers);
-$("heroJoinMinecraftPlayers").addEventListener("click", openMinecraftPlayers);
 $("backFromMinecraftPlayers").addEventListener("click", () => openMenu("homeScreen"));
 $("refreshMinecraftWorlds").addEventListener("click", requestMinecraftWorldList);
 $("minecraftPlayersConnectionSettings").addEventListener("click", () => openMenu("multiScreen"));
@@ -328,7 +349,15 @@ function saveContentLoadout() {
   const value=readContentLoadout();
   try { localStorage.setItem(CONTENT_LOADOUT_KEY,JSON.stringify({enabledMods:value.enabledMods,pack:value.pack})); } catch (_) {}
   const status=$("homeContentStatus");
-  if(status) status.textContent = value.enabledMods.length+" mods enabled · "+(value.pack==="classic"?"Classic textures":value.pack==="custom"?"Custom resource pack":value.pack+" resource pack");
+  const packNames={
+    classic:"Classic textures",
+    lush:"Lush Worlds textures",
+    sunlit:"Sunlit Storybook textures",
+    deepstone:"Deepstone textures",
+    voidglass:"Voidglass textures",
+    custom:"Custom resource pack"
+  };
+  if(status) status.textContent = value.enabledMods.length+" mods enabled · "+(packNames[value.pack]||value.pack+" resource pack");
 }
 function initContentLoadout() {
   let saved={};
@@ -338,17 +367,36 @@ function initContentLoadout() {
       saved = JSON.parse(current);
     } else {
       saved = JSON.parse(localStorage.getItem(LEGACY_CONTENT_LOADOUT_KEY) || "{}");
-      if (!["lush","sunlit","deepstone"].includes(saved.pack)) saved.pack = "sunlit";
+          if (!["lush","sunlit","deepstone","voidglass"].includes(saved.pack)) saved.pack = "sunlit";
     }
   } catch (_) {}
   const enabled=Array.isArray(saved.enabledMods)?saved.enabledMods:["wild-garden","stoneworks"];
   $("homeModWildGarden").checked=enabled.includes("wild-garden");
   $("homeModForestLife").checked=enabled.includes("forest-life");
   $("homeModStoneworks").checked=enabled.includes("stoneworks");
-  $("homeTexturePack").value=["classic","lush","sunlit","deepstone"].includes(saved.pack)?saved.pack:"classic";
+  $("homeTexturePack").value=["classic","lush","sunlit","deepstone","voidglass"].includes(saved.pack)?saved.pack:"classic";
   for(const id of ["homeModWildGarden","homeModForestLife","homeModStoneworks","homeTexturePack"]){
     $(id).addEventListener("change",saveContentLoadout);
   }
+  const packPreview = $("homePackPreview");
+  const syncPackPreview = () => {
+    if (!packPreview) return;
+    const selected = $("homeTexturePack").value;
+    packPreview.querySelectorAll("[data-pack]").forEach(button => {
+      button.setAttribute("aria-pressed", String(button.dataset.pack === selected));
+    });
+  };
+  if (packPreview) {
+    packPreview.querySelectorAll("[data-pack]").forEach(button => {
+      button.addEventListener("click", () => {
+        $("homeTexturePack").value = button.dataset.pack;
+        syncPackPreview();
+        saveContentLoadout();
+      });
+    });
+  }
+  $("homeTexturePack").addEventListener("change",syncPackPreview);
+  syncPackPreview();
   $("homeCustomResourcePack").addEventListener("change",event=>{
     customContentPackFiles=Array.from(event.target.files||[]);
     if(customContentPackFiles.length){
@@ -428,6 +476,9 @@ $("quickSurvival").addEventListener("click", () => {
   selectedMode = "survival";
   updateModeCards();
   setScreen("playScreen");
+});
+$("homeContinueWorld").addEventListener("click", () => {
+  if (homeContinueWorldId) startGame(null, homeContinueWorldId);
 });
 
 // =====================================================
@@ -1782,7 +1833,10 @@ function loadSettings() {
       localStorage.getItem("pico_gui_settings") || "{}"
     );
 
-    $("themeSelect").value = saved.theme || "storybook";
+    $("themeSelect").value = ["storybook", "forest", "midnight", "sunset", "blackhole"].includes(saved.theme) ? saved.theme : "storybook";
+    homeWorldMood = ["forest", "desert", "snow"].includes(saved.homeWorldMood) ? saved.homeWorldMood : "forest";
+    $("menuTextSize").value = ["normal", "large", "largest"].includes(saved.menuTextSize) ? saved.menuTextSize : "normal";
+    $("highContrast").checked = saved.highContrast === true;
     $("inputMode").value = ["auto", "pc", "touchscreen"].includes(saved.inputMode) ? saved.inputMode : "auto";
     $("sprintMode").value = ["hold", "toggle"].includes(saved.sprintMode) ? saved.sprintMode : "toggle";
     $("hudPosition").value = ["top-left", "top-center", "top-right", "center-left", "center-right", "bottom-left", "bottom-center", "bottom-right"].includes(saved.hudPosition) ? saved.hudPosition : "top-right";
@@ -1821,6 +1875,9 @@ function loadSettings() {
 function saveSettings() {
   const settings = {
     theme: $("themeSelect").value,
+    homeWorldMood,
+    menuTextSize: $("menuTextSize").value,
+    highContrast: $("highContrast").checked,
     inputMode: $("inputMode").value,
     sprintMode: $("sprintMode").value,
     hudPosition: $("hudPosition").value,
@@ -1861,6 +1918,12 @@ function saveSettings() {
 
 function applySettings() {
   document.body.dataset.theme = $("themeSelect").value;
+  document.body.dataset.menuScale = $("menuTextSize").value;
+  document.body.classList.toggle("high-contrast", $("highContrast").checked);
+  $("homeScreen").dataset.worldMood = homeWorldMood;
+  document.querySelectorAll("[data-home-mood]").forEach(button => {
+    button.setAttribute("aria-pressed", String(button.dataset.homeMood === homeWorldMood));
+  });
 
   document.body.classList.toggle(
     "hide-performance",
@@ -1914,6 +1977,8 @@ function applySettings() {
 
 [
   "themeSelect",
+  "menuTextSize",
+  "highContrast",
   "inputMode",
   "sprintMode",
   "hudPosition",
@@ -1945,6 +2010,30 @@ function applySettings() {
   });
 });
 
+document.querySelectorAll("[data-home-mood]").forEach(button => {
+  button.addEventListener("click", () => {
+    homeWorldMood = button.dataset.homeMood;
+    saveSettings();
+  });
+});
+
+const launcherWelcome = document.querySelector(".launcher-welcome");
+const launcherArt = document.querySelector(".launcher-art");
+if (launcherWelcome && launcherArt) {
+  launcherWelcome.addEventListener("pointermove", event => {
+    if (document.body.classList.contains("reduced-motion")) return;
+    const bounds = launcherWelcome.getBoundingClientRect();
+    const x = (event.clientX - bounds.left) / bounds.width - 0.5;
+    const y = (event.clientY - bounds.top) / bounds.height - 0.5;
+    launcherArt.style.setProperty("--launcher-yaw", `${(x * 5).toFixed(2)}deg`);
+    launcherArt.style.setProperty("--launcher-pitch", `${(y * -3).toFixed(2)}deg`);
+  });
+  launcherWelcome.addEventListener("pointerleave", () => {
+    launcherArt.style.setProperty("--launcher-yaw", "0deg");
+    launcherArt.style.setProperty("--launcher-pitch", "0deg");
+  });
+}
+
 $("hudPosition").addEventListener("change", () => {
   if (picoGame && typeof picoGame.setGraphicsSettings === "function") {
     picoGame.setGraphicsSettings({ hudPosition: $("hudPosition").value, resetHudPosition: true });
@@ -1953,6 +2042,9 @@ $("hudPosition").addEventListener("change", () => {
 
 $("resetSettings").addEventListener("click", () => {
   $("themeSelect").value = "storybook";
+  homeWorldMood = "forest";
+  $("menuTextSize").value = "normal";
+  $("highContrast").checked = false;
   $("inputMode").value = "auto";
   $("sprintMode").value = "toggle";
   $("hudPosition").value = "top-right";
